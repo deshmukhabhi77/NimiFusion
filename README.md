@@ -1,33 +1,42 @@
-# Nimiflow
+# NimiFusion
 
-**Android media player by Dhiyugata Systems (under Swaraj Enterprises)**
+Native Android development in Kotlin, based on Nimiflow, with planned support for two extension systems inside one app.
 
-Maintained by **Abhishek Deshmukh**.
+**Development status:** the verified Nimiflow 1.0.10 / build 86 source is the starting point. The combined extension engine, new app identity, and NimiFusion release APK are not implemented yet. The current code still uses Nimiflow's application ID and update configuration; it is not a separate installable NimiFusion release.
 
-Nimiflow is an independently maintained modified fork of [CloudStream](https://github.com/recloudstream/cloudstream). Original contributors retain copyright and credit; Nimiflow's modifications are distributed under GPL-3.0. The original [LICENSE](LICENSE), third-party license files, source headers and Git history are preserved. See [attribution](ATTRIBUTION.md).
+## Planned experience
 
-## Release status
+| Area | Behaviour |
+|---|---|
+| Nimiflow tab | Browse and search Cloudstream-compatible sources |
+| Nimivue tab | Browse and search Aniyomi-compatible sources |
+| Library | Saved titles and progress with source-system identity |
+| Downloads | Download management across supported sources |
+| Settings → Extensions | Separate Nimiflow repositories and Nimivue stores |
+| Playback | Nimiflow's Media3 player by default; additional capabilities evaluated through compatibility testing |
 
-**Nimiflow 1.0.1 (version code 77)** — stable update prepared on the owner's authorization. The public release is available once the gated build and publication workflow succeeds. [Official releases](https://github.com/deshmukhabhi77/Nimiflow/releases) · [Source branch](https://github.com/deshmukhabhi77/Nimiflow/tree/release-1.0.1) · [Builds](https://github.com/deshmukhabhi77/Nimiflow/actions).
+## Baseline
 
-## Features
+Host source: [`145b796c3c888352cf983573b0eecffc20fd8e59`](https://github.com/deshmukhabhi77/Nimiflow/commit/145b796c3c888352cf983573b0eecffc20fd8e59), published as [Nimiflow v86](https://github.com/deshmukhabhi77/Nimiflow/releases/tag/nimiflow-v86).
 
-- Existing media library, search, video player, subtitles, download manager and backup/restore.
-- Independent AMOLED branding, Flow Play logo and labeled phone navigation; existing TV controls retained.
-- Support for compatible, user-selected extensions. No content-hosting service is operated by Nimiflow. Only use extensions and media you are authorized to access.
-- Permanent release signing and versioned, certificate-checked updates.
+On 26 December 2026, all 1,647 tracked baseline files matched the published source archive. The original APK checksum and certificate were verified, and the 40 targeted regression tests passed in a fresh local run. See [baseline evidence](docs/nimifusion/BASELINE.md) for the build outcome and remaining device checks.
 
-## Installation and data
+## Development
 
-1. Get the verified signed APK from a published Nimiflow release, or the production build artifact for owner testing.
-2. Install the APK from your Android file manager. Android may require permission to install from that source.
-3. A compatible Nimiflow release with the same package ID and signing certificate can update the previous release. Back up first. The old debug package is a separate app and requires supported backup/restore.
-4. Configure trusted extensions you are authorized to use. Nimiflow does not host video or supply access to third-party media.
+The inherited build uses JDK 17, Gradle 9.4.1, Android Gradle Plugin 9.1.1, Kotlin 2.4.0, Android SDK Platform 37.0, build tools 36.0.0, and Media3 1.9.3. Set up the Android SDK and accept its required licences before building.
 
-See [installation and extension guidance](INSTALLATION.md), [privacy and data handling](PRIVACY.md), [update policy](NIMIFLOW_UPDATES.md), [signing](NIMIFLOW_SIGNING.md), and [release acceptance checks](RELEASE_CHECKLIST.md).
+```bash
+bash .github/scripts/nimiflow-regression.sh
+python3 .github/scripts/verify-regression-results.py
+bash .github/scripts/nimiflow-gradle.sh :app:assembleStableRelease --console=plain
+```
 
-## Support
+No signing keys are included. A dedicated NimiFusion application ID, signing identity, updater configuration, and CI setup belong to the next foundation milestone.
 
-Use the [Nimiflow issue tracker](https://github.com/deshmukhabhi77/Nimiflow/issues) when enabled by the repository owner. Include reproducible steps and redact credentials, tokens, URLs with secrets, and personal information from logs. Contact the relevant extension maintainer for extension-specific problems. Upstream documentation may help with extension compatibility, but CloudStream maintainers do not provide official Nimiflow support.
+## Roadmap and provenance
 
-Nimiflow is not affiliated with or endorsed by the original CloudStream maintainers. Access only lawful, authorized content. 
+- [Implementation milestones](docs/nimifusion/ROADMAP.md)
+- [Source provenance](UPSTREAMS.md)
+- [Original Nimiflow README](docs/nimifusion/UPSTREAM_NIMIFLOW_README.md)
+
+Existing source licences and [attribution](ATTRIBUTION.md) are retained. Nimiflow derives from [Cloudstream](https://github.com/recloudstream/cloudstream). See [LICENSE](LICENSE) and component notices for the inherited code.
