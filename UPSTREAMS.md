@@ -11,7 +11,7 @@
 | Earlier upstream | https://github.com/recloudstream/cloudstream |
 | Inherited licence | See root LICENSE (GPL-3.0) and component notices |
 
-NimiFusion was created as a public repository by importing the existing public Nimiflow source and revision history. Its `main` branch was created at the exact build-86 commit. This initial project checkpoint changes documentation only; the application source, dependencies, identity, updater, and player remain at that baseline.
+NimiFusion was created as a public repository by importing the existing public Nimiflow source and revision history. Its `main` branch was created at the exact build-86 commit. The initial checkpoint changed documentation only. The foundation milestone adds NimiFusion app identity, disabled app-update gating, separate signing configuration, CI, and labels/links; the player, extension API library, dependency versions, native payload, and inherited licence files remain at the reviewed baseline.
 
 The published source ZIP and the baseline checkout matched for all 1,647 tracked files. Preserve these references when importing later fixes so the source of each change can be reviewed.
 

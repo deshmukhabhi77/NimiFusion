@@ -2,7 +2,7 @@
 
 Native Android development in Kotlin, based on Nimiflow, with planned support for two extension systems inside one app.
 
-**Development status:** the verified Nimiflow 1.0.10 / build 86 source is the starting point. The combined extension engine, new app identity, and NimiFusion release APK are not implemented yet. The current code still uses Nimiflow's application ID and update configuration; it is not a separate installable NimiFusion release.
+**Development status:** foundation alpha `0.1.0-alpha01` has its own app identity and build pipeline. It retains the verified Nimiflow player and extension runtime. The second extension engine and its browsing tab are not implemented yet. App updates are disabled pending a reviewed signed release.
 
 ## Planned experience
 
@@ -31,7 +31,7 @@ python3 .github/scripts/verify-regression-results.py
 bash .github/scripts/nimiflow-gradle.sh :app:assembleStableRelease --console=plain
 ```
 
-No signing keys are included. A dedicated NimiFusion application ID, signing identity, updater configuration, and CI setup belong to the next foundation milestone.
+Debug candidates use `com.dhiyugata.nimifusion.debug`; unsigned release candidates use `com.dhiyugata.nimifusion`. No permanent release signing key is included or provisioned. See the [foundation guide](docs/nimifusion/FOUNDATION.md) for signing configuration, disabled features, build outputs, and device checks.
 
 ## Roadmap and provenance
 

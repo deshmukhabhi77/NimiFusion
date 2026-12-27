@@ -61,6 +61,7 @@ object MainActivityScreen : Screen {
 
     @Composable
     fun githubViewModel(): GithubViewModel? {
+        if (!BuildConfig.APP_UPDATES_ENABLED) return null
         // By having the ComponentActivity as the owner we can have a singleton viewmodel
         val activity = LocalActivity.current as? ComponentActivity ?: return null
         val settings = rememberAppSettings()
@@ -244,7 +245,7 @@ object MainActivityScreen : Screen {
                             )
                             UpdateVersionCard(
                                 stringResource(R.string.nimiflow_new_build),
-                                state.newSha ?: state.file.displayName.removePrefix("Nimiflow "),
+                                state.newSha ?: state.file.displayName.removePrefix("NimiFusion "),
                                 true, Modifier.weight(1f)
                             )
                         }

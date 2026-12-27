@@ -59,5 +59,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CloudStream"
+rootProject.name = "NimiFusion"
 include(":app", ":shared", ":library", ":docs", ":desktopApp")

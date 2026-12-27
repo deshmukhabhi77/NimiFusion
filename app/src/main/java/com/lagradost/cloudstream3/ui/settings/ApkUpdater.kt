@@ -31,7 +31,7 @@ import java.security.DigestException
 import java.security.MessageDigest
 
 object ApkUpdater : AppUpdater {
-    private const val APP_UPDATE_NAME = "Nimiflow-update-"
+    private const val APP_UPDATE_NAME = "NimiFusion-update-"
     private const val APP_UPDATE_SUFFIX = "apk"
 
     @Throws
@@ -49,6 +49,7 @@ object ApkUpdater : AppUpdater {
         onStage: (UpdateStage) -> Unit,
         downloadProgress: (Long, Long?) -> Unit,
     ) {
+        check(BuildConfig.APP_UPDATES_ENABLED) { "App updates are unavailable in this build" }
         val activity = CommonActivity.activity ?: throw ErrorLoadingException("No activity found")
         clearOldFiles(activity)
 

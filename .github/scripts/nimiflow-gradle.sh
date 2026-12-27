@@ -9,7 +9,7 @@ case "${NIMIFLOW_CENTRAL_MIRROR:-canonical}" in
 esac
 for attempt in 1 2 3; do
   echo "Gradle attempt $attempt/3 (Central endpoint: $NIMIFLOW_CENTRAL_MIRROR)"
-  if ./gradlew --no-configuration-cache --no-parallel --max-workers=2 --stacktrace "$@" 2>&1 | tee "$log"; then
+  if ./gradlew --no-configuration-cache --no-parallel --max-workers=1 --stacktrace "$@" 2>&1 | tee "$log"; then
     if [[ -n "${GITHUB_ENV:-}" ]]; then
       printf 'NIMIFLOW_CENTRAL_MIRROR=%s\n' "$NIMIFLOW_CENTRAL_MIRROR" >> "$GITHUB_ENV"
     fi

@@ -1,0 +1,222 @@
+[
+  {
+    "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+    "size": 10096,
+    "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6"
+  },
+  {
+    "path": "lib/arm64-v8a/libavcodec.so",
+    "size": 4025264,
+    "sha256": "836923d5ada39aba5ea5b771d53a01cc3272341829bdde41f8b4ab7a4d247906"
+  },
+  {
+    "path": "lib/arm64-v8a/libavformat.so",
+    "size": 2515232,
+    "sha256": "bf31390e89e99623e326d7fdb582e3f2dd7e66c6b86c73198c1d87f114b8d7b7"
+  },
+  {
+    "path": "lib/arm64-v8a/libavutil.so",
+    "size": 593336,
+    "sha256": "de202ca750a7528695fcfaf574adf7d854edada7e40175b30c5b2193ff0dc48a"
+  },
+  {
+    "path": "lib/arm64-v8a/libconscrypt_jni.so",
+    "size": 2099504,
+    "sha256": "08f8922319958d56118d3f622b56666298d92234aeedcc401047b5602121d614"
+  },
+  {
+    "path": "lib/arm64-v8a/libgojni.so",
+    "size": 12431728,
+    "sha256": "4e956a0a410cba3edafa22573721c1be66fdec0253c85ecf014109826c941079"
+  },
+  {
+    "path": "lib/arm64-v8a/libmedia3ext.so",
+    "size": 230792,
+    "sha256": "b0a9042c6a471c2a1ecf4b0f496779b940c0a7a9859880d48b53b98737ed411f"
+  },
+  {
+    "path": "lib/arm64-v8a/libmediainfo.so",
+    "size": 22680,
+    "sha256": "0a87424a47d2d6dcd6953c131091edf1827d021cec6b972068c3d9b546eb1b8e"
+  },
+  {
+    "path": "lib/arm64-v8a/libquickjs.so",
+    "size": 1075224,
+    "sha256": "cadeda40f085896aa7baa8b636044c898e64c9844aa39445f1e9e2008c35bd75"
+  },
+  {
+    "path": "lib/arm64-v8a/libswresample.so",
+    "size": 89232,
+    "sha256": "e7185698d3b2b3632b01ab2cd78bbca4fde567ca6e7e044ba91b4016546c1564"
+  },
+  {
+    "path": "lib/arm64-v8a/libswscale.so",
+    "size": 602744,
+    "sha256": "e21b971ecdc7daa3a47597824e150d9330195776fa3790134fb6b8c331061ac7"
+  },
+  {
+    "path": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+    "size": 7252,
+    "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b"
+  },
+  {
+    "path": "lib/armeabi-v7a/libavcodec.so",
+    "size": 3795872,
+    "sha256": "16ef222bad4a38f1314aaf58750e01557160994a84067afdef799e64538d7f95"
+  },
+  {
+    "path": "lib/armeabi-v7a/libavformat.so",
+    "size": 2050488,
+    "sha256": "24bcfcc38d0eb7c2ad73f1a206dc2006586dfb2c9d567d0445dd2efc4ddc1ce5"
+  },
+  {
+    "path": "lib/armeabi-v7a/libavutil.so",
+    "size": 588504,
+    "sha256": "02cd4eb1a95344bd8ed909875009c616aacc2eeda437240f3a8f6410d87ff839"
+  },
+  {
+    "path": "lib/armeabi-v7a/libconscrypt_jni.so",
+    "size": 1279936,
+    "sha256": "ea54515c67cd123fd33d398c036849de9a57e0c148052348e828aed6381d72d0"
+  },
+  {
+    "path": "lib/armeabi-v7a/libgojni.so",
+    "size": 11665236,
+    "sha256": "33307814802a7f4342be67837234f3f247defb74b352d8620b43ccefed0156ee"
+  },
+  {
+    "path": "lib/armeabi-v7a/libmedia3ext.so",
+    "size": 117648,
+    "sha256": "b709a2e6799d2e7ea1e592e5753c2e37a3353936b647f602cd1434aadb3869a1"
+  },
+  {
+    "path": "lib/armeabi-v7a/libmediainfo.so",
+    "size": 17856,
+    "sha256": "4bf15c89213e51157a2f223c49fc4d0fa707379609df2834815576b75d5c7ff4"
+  },
+  {
+    "path": "lib/armeabi-v7a/libquickjs.so",
+    "size": 741260,
+    "sha256": "78443f48ef2bda5889f2abec6248903a568920ba61f22c0bcb6a3a606125d4be"
+  },
+  {
+    "path": "lib/armeabi-v7a/libswresample.so",
+    "size": 83036,
+    "sha256": "1d6a4a3c0718795ed40f2d281b448ec24a82f83e1b57a1fbcc2a873094678026"
+  },
+  {
+    "path": "lib/armeabi-v7a/libswscale.so",
+    "size": 533048,
+    "sha256": "de15085736e7e670d40d91e5c75db9d08f4e3d755f18b7e159746dc41035ffab"
+  },
+  {
+    "path": "lib/x86/libandroidx.graphics.path.so",
+    "size": 9284,
+    "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af"
+  },
+  {
+    "path": "lib/x86/libavcodec.so",
+    "size": 4749352,
+    "sha256": "b355494888b0dcf8a8a2a5aa64c032815b00a2a01eab15c20eafe69c60c48cad"
+  },
+  {
+    "path": "lib/x86/libavformat.so",
+    "size": 2615932,
+    "sha256": "ba42c5da2432d768284b5bb08a84cc0e5a932c18dc83552b12466c7bd6724877"
+  },
+  {
+    "path": "lib/x86/libavutil.so",
+    "size": 668148,
+    "sha256": "1660aed8097e16948401e72f44ec5a297efdea4e0533143342ccc5d211a40ede"
+  },
+  {
+    "path": "lib/x86/libconscrypt_jni.so",
+    "size": 2254740,
+    "sha256": "dfbb2ad45e203138582fad483d0a9369c2a0b6292bf0fa07f602c5aee628762e"
+  },
+  {
+    "path": "lib/x86/libgojni.so",
+    "size": 11672360,
+    "sha256": "a2202b06ed31d180a019c712da9d4f93917132169692f1b1d3ac96126d4ed63f"
+  },
+  {
+    "path": "lib/x86/libmedia3ext.so",
+    "size": 208820,
+    "sha256": "56d5803a36d8e17eedd7ba121f33428d097f80af4e67f8752e5799b0d64d7ffe"
+  },
+  {
+    "path": "lib/x86/libmediainfo.so",
+    "size": 20968,
+    "sha256": "3d130cd66949201404cf94314278bd563c7c1fcd844d6e776cec465f9a974b43"
+  },
+  {
+    "path": "lib/x86/libquickjs.so",
+    "size": 952852,
+    "sha256": "64a3ed6f8618f2e9b3951bcfba64ce6700c484dc6b2f30663eaabbefa4917ad0"
+  },
+  {
+    "path": "lib/x86/libswresample.so",
+    "size": 98388,
+    "sha256": "16a11513a037d29b0bf556f8e140813f5532f89a0b917e962708de5aa2c01294"
+  },
+  {
+    "path": "lib/x86/libswscale.so",
+    "size": 788364,
+    "sha256": "e175fe8f2625eb32085c1af5cc05c69932cca6cf7873c79d1fe150391b9200e3"
+  },
+  {
+    "path": "lib/x86_64/libandroidx.graphics.path.so",
+    "size": 10760,
+    "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0"
+  },
+  {
+    "path": "lib/x86_64/libavcodec.so",
+    "size": 4708696,
+    "sha256": "e319083556bbf6fae3644e042ff6764ef9ae20d9acabf1ff2e7711d61b44c3b2"
+  },
+  {
+    "path": "lib/x86_64/libavformat.so",
+    "size": 2613432,
+    "sha256": "e48621459d0fe61980f6ba2d6e02d7514d32f1c12a5ab146303861cabfe3cd24"
+  },
+  {
+    "path": "lib/x86_64/libavutil.so",
+    "size": 667816,
+    "sha256": "50ee7a11fb78ae7c101e7280fb5420d510310e4e68d062d76f481834553f5b41"
+  },
+  {
+    "path": "lib/x86_64/libconscrypt_jni.so",
+    "size": 2501448,
+    "sha256": "b42218193a5e4e6884b1b03e3c0c38ae8c40edf2a4fe7e6ceed2e3a1ce2c3cb5"
+  },
+  {
+    "path": "lib/x86_64/libgojni.so",
+    "size": 12993328,
+    "sha256": "fc328f34f4eeab38147ee1f981a0dd7937339e4711ed9acc8ee1688e31946054"
+  },
+  {
+    "path": "lib/x86_64/libmedia3ext.so",
+    "size": 235456,
+    "sha256": "89ebf442d8c45496d17ad7446ce4af728147357e0c999282717c9886eff2b702"
+  },
+  {
+    "path": "lib/x86_64/libmediainfo.so",
+    "size": 23272,
+    "sha256": "ca086e60467abf1a64c9cbc3ac9668b54f8edd64ba2b272640c9a355ce325ca8"
+  },
+  {
+    "path": "lib/x86_64/libquickjs.so",
+    "size": 1016208,
+    "sha256": "d6e9c69e0723dc6649afa5d7aa2591c8d607de7b9167bc6fac28e3f01e0a64c4"
+  },
+  {
+    "path": "lib/x86_64/libswresample.so",
+    "size": 111880,
+    "sha256": "eef65af5c72f725a4947c816e4ebb33558859691775364546aab98b7e5e3b795"
+  },
+  {
+    "path": "lib/x86_64/libswscale.so",
+    "size": 801800,
+    "sha256": "d26f39a62a7e7604ca7b405362b7165f8ee48d1f236e3c2282f31855b00b1a28"
+  }
+]

@@ -140,7 +140,7 @@
     <string name="show_media_info_key">show_media_info</string>
     <string name="prefer_title_limit_key">prefer_title_limit</string>
 
-    <string name="legal_notice_text">Nimiflow is an independently maintained, extension-based media player. It does not bundle or host media. Only access content and install extensions you are authorized to use. Third-party services and extensions are subject to their own terms and privacy practices.\n\nNimiflow is a modified CloudStream fork distributed under GPL-3.0. Original authors retain their copyright. The license and corresponding source are available in the Nimiflow repository. Nimiflow is not affiliated with the upstream maintainers.</string>
+    <string name="legal_notice_text">NimiFusion is an independently maintained, extension-based media player. It does not bundle or host media. Only access content and install extensions you are authorized to use. Third-party services and extensions are subject to their own terms and privacy practices.\n\nNimiFusion builds on Nimiflow and CloudStream under GPL-3.0. Original authors retain their copyright. The license and corresponding source are available in the NimiFusion repository. NimiFusion is not affiliated with the upstream maintainers.</string>
 
     <plurals name="episodes">
         <item quantity="one">@string/episode</item>

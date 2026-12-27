@@ -38,18 +38,19 @@ class NimiflowUpdateWorker(context: Context, parameters: WorkerParameters) :
     CoroutineWorker(context, parameters) {
 
     companion object {
-        const val OPEN_UPDATE_CHECK = "com.dhiyugata.nimiflow.OPEN_UPDATE_CHECK"
-        private const val WORK_NAME = "nimiflow_official_update_check"
-        private const val CHANNEL_ID = "nimiflow.official_updates"
+        const val OPEN_UPDATE_CHECK = "com.dhiyugata.nimifusion.OPEN_UPDATE_CHECK"
+        private const val WORK_NAME = "nimifusion_official_update_check"
+        private const val CHANNEL_ID = "nimifusion.official_updates"
         private const val NOTIFICATION_ID = 938712911
-        private const val LAST_NOTIFIED = "nimiflow_last_notified_code"
+        private const val LAST_NOTIFIED = "nimifusion_last_notified_code"
         private const val PERMISSION_REQUEST = 9431
 
         private fun enabled(context: Context) =
             PreferenceManager.getDefaultSharedPreferences(context)
                 .getBoolean(context.getString(R.string.auto_update_key), true)
 
-        private fun supported() = !BuildConfig.DEBUG && BuildConfig.FLAVOR == "stable"
+        private fun supported() = BuildConfig.APP_UPDATES_ENABLED &&
+            !BuildConfig.DEBUG && BuildConfig.FLAVOR == "stable"
 
         fun clearNotification(context: Context) {
             NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
@@ -73,14 +74,15 @@ class NimiflowUpdateWorker(context: Context, parameters: WorkerParameters) :
         }
 
         fun requestNotifications(activity: Activity) {
+            if (!BuildConfig.APP_UPDATES_ENABLED) return
             if (Build.VERSION.SDK_INT >= 33 &&
                 ContextCompat.checkSelfPermission(activity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             ) {
                 val prefs = PreferenceManager.getDefaultSharedPreferences(activity)
-                if (!prefs.getBoolean("nimiflow_update_permission_requested", false) ||
+                if (!prefs.getBoolean("nimifusion_update_permission_requested", false) ||
                     ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.POST_NOTIFICATIONS)
                 ) {
-                    prefs.edit().putBoolean("nimiflow_update_permission_requested", true).apply()
+                    prefs.edit().putBoolean("nimifusion_update_permission_requested", true).apply()
                     ActivityCompat.requestPermissions(activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), PERMISSION_REQUEST)
                     return
                 }

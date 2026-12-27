@@ -1,0 +1,75 @@
+name: NimiFusion CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nimifusion-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: ''
+      - name: Install pinned Android SDK packages
+        run: sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0'
+      - name: Check retained artwork and navigation
+        run: |
+          chmod +x gradlew
+          python3 .github/scripts/verify-nimiflow-branding.py
+          python3 .github/scripts/verify-orb-navigation.py
+          python3 .github/scripts/verify-orb-cinema.py
+      - name: Run 43 required regressions
+        run: |
+          bash .github/scripts/nimiflow-regression.sh
+          python3 .github/scripts/verify-regression-results.py
+      - name: Build debug and unsigned release candidates
+        run: bash .github/scripts/nimiflow-gradle.sh :app:assembleStableDebug :app:assembleStableRelease --console=plain
+      - name: Verify packaged app identities and native libraries
+        run: |
+          python3 .github/scripts/verify-nimifusion-apk.py app/build/outputs/apk/stable/debug/app-stable-debug.apk --debug --output build/foundation-debug.json
+          python3 .github/scripts/verify-nimifusion-apk.py app/build/outputs/apk/stable/release/app-stable-release-unsigned.apk --output build/foundation-release.json
+      - name: Upload candidates and verification evidence
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NimiFusion-foundation-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/stable/debug/*.apk
+            app/build/outputs/apk/stable/release/*-unsigned.apk
+            app/build/test-results/
+            build/foundation-*.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload failed-check diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NimiFusion-failed-checks-${{ github.sha }}
+          path: |
+            app/build/test-results/
+            build/nimiflow-test-task-list.txt
+          retention-days: 7
+          if-no-files-found: ignore

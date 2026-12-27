@@ -16,17 +16,17 @@ import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.security.MessageDigest
 
-/** Only official, versioned Nimiflow assets signed by the installed release key may be installed. */
+/** Only official, versioned NimiFusion assets signed by the installed release key may be installed. */
 internal object NimiflowUpdateSecurity {
-    private const val REPO = "https://github.com/deshmukhabhi77/Nimiflow"
-    const val RELEASES_API = "https://api.github.com/repos/deshmukhabhi77/Nimiflow/releases?per_page=100"
+    private const val REPO = "https://github.com/deshmukhabhi77/NimiFusion"
+    const val RELEASES_API = "https://api.github.com/repos/deshmukhabhi77/NimiFusion/releases?per_page=100"
     const val MAX_APK_BYTES = 256 * 1024 * 1024
-    private const val RELEASE_PACKAGE = "com.dhiyugata.nimiflow"
-    private val tagPattern = Regex("nimiflow-v([1-9][0-9]{0,9})")
-    private val urlPattern = Regex(Regex.escape(REPO) + "/releases/download/nimiflow-v([1-9][0-9]{0,9})/Nimiflow-v([1-9][0-9]{0,9})\\.apk")
+    private const val RELEASE_PACKAGE = "com.dhiyugata.nimifusion"
+    private val tagPattern = Regex("nimifusion-v([1-9][0-9]{0,9})")
+    private val urlPattern = Regex(Regex.escape(REPO) + "/releases/download/nimifusion-v([1-9][0-9]{0,9})/NimiFusion-v([1-9][0-9]{0,9})\\.apk")
 
     fun tagVersion(tag: String): Int? = tagPattern.matchEntire(tag)?.groupValues?.get(1)?.toIntOrNull()
-    fun assetName(code: Int): String = "Nimiflow-v" + code + ".apk"
+    fun assetName(code: Int): String = "NimiFusion-v" + code + ".apk"
 
     fun releaseVersion(url: String): Int? {
         val match = urlPattern.matchEntire(url) ?: return null
@@ -66,7 +66,7 @@ internal object NimiflowUpdateSecurity {
             currentCoroutineContext().ensureActive()
             if (!isAllowedDownloadUrl(initial, next)) throw IOException("Unexpected update download host")
             val request = Request.Builder().url(next)
-                .header("User-Agent", "Nimiflow-Updater")
+                .header("User-Agent", "NimiFusion-Updater")
                 .header("Accept", "application/octet-stream")
                 .header("Accept-Encoding", "identity")
                 .build()
@@ -121,11 +121,12 @@ internal object NimiflowUpdateSecurity {
         onVerifying: () -> Unit = {},
         progress: (Long, Long) -> Unit = { _, _ -> }
     ): File {
+        check(BuildConfig.APP_UPDATES_ENABLED) { "App updates are unavailable in this build" }
         check(!BuildConfig.DEBUG && context.packageName == RELEASE_PACKAGE)
         val code = releaseVersion(url) ?: error("Untrusted update asset")
         check(code > BuildConfig.VERSION_CODE)
         // A private cache file allows verification before either installer gets any bytes.
-        val file = File.createTempFile("Nimiflow-update-", ".apk", context.cacheDir)
+        val file = File.createTempFile("NimiFusion-update-", ".apk", context.cacheDir)
         try {
             openDownload(url).use { response ->
                 val body = response.body ?: throw IOException("Empty update response")

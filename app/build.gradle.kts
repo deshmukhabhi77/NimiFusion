@@ -85,26 +85,19 @@ android {
     }
 
     signingConfigs {
-        val nimiflowStore = System.getenv("NIMIFLOW_KEYSTORE_PATH")
-        if (!nimiflowStore.isNullOrBlank()) {
-            create("nimiflowRelease") {
-                storeFile = file(nimiflowStore)
-                storePassword = System.getenv("NIMIFLOW_STORE_PASSWORD")
-                keyAlias = System.getenv("NIMIFLOW_KEY_ALIAS")
-                keyPassword = System.getenv("NIMIFLOW_KEY_PASSWORD")
+        // NimiFusion never consumes the original apps' signing credentials.
+        val names = listOf("NIMIFUSION_KEYSTORE_PATH", "NIMIFUSION_STORE_PASSWORD",
+            "NIMIFUSION_KEY_ALIAS", "NIMIFUSION_KEY_PASSWORD")
+        val credentials = names.associateWith { System.getenv(it) }
+        if (credentials.values.any { !it.isNullOrBlank() }) {
+            require(credentials.values.all { !it.isNullOrBlank() }) {
+                "All four NIMIFUSION signing variables must be supplied together."
             }
-        }
-        // We just use SIGNING_KEY_ALIAS here since it won't change
-        // so won't kill the configuration cache.
-        if (System.getenv("SIGNING_KEY_ALIAS") != null) {
-            create("prerelease") {
-                val tmpFilePath = System.getProperty("user.home") + "/work/_temp/keystore/"
-                val prereleaseStoreFile: File? = File(tmpFilePath).listFiles()?.first()
-
-                storeFile = prereleaseStoreFile?.let { file(it) }
-                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
-                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
-                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            create("nimifusionRelease") {
+                storeFile = file(requireNotNull(credentials["NIMIFUSION_KEYSTORE_PATH"]))
+                storePassword = credentials["NIMIFUSION_STORE_PASSWORD"]
+                keyAlias = credentials["NIMIFUSION_KEY_ALIAS"]
+                keyPassword = credentials["NIMIFUSION_KEY_PASSWORD"]
             }
         }
     }
@@ -112,11 +105,14 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.dhiyugata.nimiflow"
+        applicationId = "com.dhiyugata.nimifusion"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 86 // Nimiflow release sequence; increase for every published update
-        versionName = "1.0.10"
+        versionCode = 1 // Independent NimiFusion version sequence.
+        versionName = "0.1.0-alpha01"
+        // Enable only in a reviewed milestone with a working backend/channel.
+        buildConfigField("boolean", "APP_UPDATES_ENABLED", "false")
+        buildConfigField("boolean", "NIMIVUE_EXTENSIONS_ENABLED", "false")
 
         manifestPlaceholders["target_sdk_version"] = libs.versions.targetSdk.get()
 
@@ -153,8 +149,8 @@ android {
 
     buildTypes {
         release {
-            if (signingConfigs.names.contains("nimiflowRelease")) {
-                signingConfig = signingConfigs.getByName("nimiflowRelease")
+            if (signingConfigs.names.contains("nimifusionRelease")) {
+                signingConfig = signingConfigs.getByName("nimifusionRelease")
             }
             isDebuggable = false
             isMinifyEnabled = false
@@ -182,13 +178,10 @@ android {
         create("prerelease") {
             dimension = "state"
             applicationIdSuffix = ".prerelease"
-            if (signingConfigs.names.contains("prerelease")) {
-                signingConfig = signingConfigs.getByName("prerelease")
-            } else {
-                logger.warn("No prerelease signing config!")
+            if (signingConfigs.names.contains("nimifusionRelease")) {
+                signingConfig = signingConfigs.getByName("nimifusionRelease")
             }
             versionNameSuffix = "-PRE"
-            versionCode = (System.currentTimeMillis() / 60000).toInt()
         }
     }
 

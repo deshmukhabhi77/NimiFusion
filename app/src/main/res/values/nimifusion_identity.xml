@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nimifusion_app_name" translatable="false">NimiFusion</string>
+    <string name="nimifusion_updates_unavailable">App updates coming soon</string>
+    <string name="nimifusion_updates_unavailable_summary">Updates will be available after the first signed NimiFusion release.</string>
+</resources>

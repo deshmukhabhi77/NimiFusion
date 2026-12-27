@@ -36,7 +36,7 @@ import java.io.IOException
 import java.io.InputStreamReader
 
 object InAppUpdater {
-    private const val PRERELEASE_PACKAGE_NAME = "com.dhiyugata.nimiflow.prerelease"
+    private const val PRERELEASE_PACKAGE_NAME = "com.dhiyugata.nimifusion.prerelease"
     private const val LOG_TAG = "InAppUpdater"
 
     @Serializable
@@ -146,6 +146,7 @@ object InAppUpdater {
     suspend fun Activity.runAutoUpdate(
         checkAutoUpdate: Boolean = true, installPrerelease: Boolean = false
     ): Boolean {
+        if (!BuildConfig.APP_UPDATES_ENABLED) return false
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(this)
         val autoUpdateEnabled =
             settingsManager.getBoolean(getString(R.string.auto_update_key), true)
