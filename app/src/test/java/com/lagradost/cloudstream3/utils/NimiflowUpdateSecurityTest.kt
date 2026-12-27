@@ -14,31 +14,33 @@ import java.io.IOException
 
 class NimiflowUpdateSecurityTest {
     @Test fun acceptsExactOfficialRelease() {
-        assertEquals(73, NimiflowUpdateSecurity.tagVersion("nimiflow-v73"))
-        assertEquals("Nimiflow-v73.apk", NimiflowUpdateSecurity.assetName(73))
+        assertEquals(73, NimiflowUpdateSecurity.tagVersion("nimifusion-v73"))
+        assertEquals("NimiFusion-v73.apk", NimiflowUpdateSecurity.assetName(73))
         assertEquals(73, NimiflowUpdateSecurity.releaseVersion(
-            "https://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v73/Nimiflow-v73.apk"
+            "https://github.com/deshmukhabhi77/NimiFusion/releases/download/nimifusion-v73/NimiFusion-v73.apk"
         ))
     }
 
     @Test fun rejectsUpstreamAndMismatchedReleaseAssets() {
         listOf(
             "https://github.com/recloudstream/cloudstream/releases/download/v4.9.1/4.9.1.apk",
-            "https://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v73/Nimiflow-v74.apk",
-            "https://github.com.evil.example/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v73/Nimiflow-v73.apk",
-            "http://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v73/Nimiflow-v73.apk",
-            "https://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v73/Nimiflow-v73.apk?redirect=1"
+            "https://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v73/Nimiflow-v73.apk",
+            "https://github.com/deshmukhabhi77/Nimivue/releases/download/nimivue-v73/Nimivue-v73.apk",
+            "https://github.com/deshmukhabhi77/NimiFusion/releases/download/nimifusion-v73/NimiFusion-v74.apk",
+            "https://github.com.evil.example/deshmukhabhi77/Nimiflow/releases/download/nimifusion-v73/NimiFusion-v73.apk",
+            "http://github.com/deshmukhabhi77/Nimiflow/releases/download/nimifusion-v73/NimiFusion-v73.apk",
+            "https://github.com/deshmukhabhi77/NimiFusion/releases/download/nimifusion-v73/NimiFusion-v73.apk?redirect=1"
         ).forEach { assertNull(it, NimiflowUpdateSecurity.releaseVersion(it)) }
-        listOf("v4.9.1", "pre-release", "nimiflow-v0", "nimiflow-v073", "nimiflow-v9999999999")
+        listOf("nimiflow-v73", "nimivue-v73", "v4.9.1", "pre-release", "nimifusion-v0", "nimifusion-v073", "nimifusion-v9999999999")
             .forEach { assertNull(it, NimiflowUpdateSecurity.tagVersion(it)) }
     }
 
     private fun release(code: Int, draft: Boolean = false, pre: Boolean = false, assetCode: Int = code): String =
-        """{"tag_name":"nimiflow-v$code","name":"Nimiflow release $code","body":"Changes","draft":$draft,"prerelease":$pre,"node_id":"node-$code","assets":[{"name":"Nimiflow-v$assetCode.apk","size":100,"browser_download_url":"https://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v$code/Nimiflow-v$assetCode.apk","content_type":"application/vnd.android.package-archive"}]}"""
+        """{"tag_name":"nimifusion-v$code","name":"NimiFusion release $code","body":"Changes","draft":$draft,"prerelease":$pre,"node_id":"node-$code","assets":[{"name":"NimiFusion-v$assetCode.apk","size":100,"browser_download_url":"https://github.com/deshmukhabhi77/NimiFusion/releases/download/nimifusion-v$code/NimiFusion-v$assetCode.apk","content_type":"application/vnd.android.package-archive"}]}"""
 
     @Test fun selectsHighestOfficialCompatibleRelease() {
         val file = GithubReleases.selectRelease("[${release(74)},${release(76)},${release(75)},${release(77, pre = true)},${release(78, draft = true)}]", 74)
-        assertEquals("nimiflow-v76", file.tagName)
+        assertEquals("nimifusion-v76", file.tagName)
         assertEquals("node-76", file.nodeId)
         assertEquals(76, NimiflowUpdateSecurity.releaseVersion(file.downloadUrl))
     }
@@ -59,7 +61,7 @@ class NimiflowUpdateSecurityTest {
         } catch (_: IOException) { }
     }
 
-    private val official = "https://github.com/deshmukhabhi77/Nimiflow/releases/download/nimiflow-v76/Nimiflow-v76.apk"
+    private val official = "https://github.com/deshmukhabhi77/NimiFusion/releases/download/nimifusion-v76/NimiFusion-v76.apk"
 
     @Test fun acceptsOfficialAndGithubReleaseCdnUrls() {
         listOf(
@@ -107,7 +109,7 @@ class NimiflowUpdateSecurityTest {
 
     @Test fun selectsBuild78ForAnInstalled77() {
         val file = GithubReleases.selectRelease("[${release(77)},${release(78)}]", 77)
-        assertEquals("nimiflow-v78", file.tagName)
+        assertEquals("nimifusion-v78", file.tagName)
         assertEquals(78, NimiflowUpdateSecurity.releaseVersion(file.downloadUrl))
     }
 }

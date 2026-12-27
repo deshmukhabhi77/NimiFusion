@@ -37,7 +37,7 @@ object GithubReleases : GithubRepository {
     )
 
     const val APK_USERNAME = "deshmukhabhi77"
-    const val APK_REPOSITORY = "Nimiflow"
+    const val APK_REPOSITORY = "NimiFusion"
     const val APK_PRERELEASE = "pre-release"
     const val APK_CONTENT_TYPE = "application/vnd.android.package-archive"
     private val json = Json { ignoreUnknownKeys = true }
@@ -70,14 +70,14 @@ object GithubReleases : GithubRepository {
             Triple(code, release, asset)
         }.maxByOrNull { it.first }
         if (found == null) {
-            if (newer.isNotEmpty()) throw IOException("A newer Nimiflow release does not have a matching APK yet.")
+            if (newer.isNotEmpty()) throw IOException("A newer NimiFusion release does not have a matching APK yet.")
             throw NoUpdateAvailableException()
         }
         val label = found.second.name?.trim()?.take(100)?.takeIf { it.isNotEmpty() }
         return GithubFile(
             digest = found.third.digest,
             downloadUrl = found.third.browserDownloadUrl,
-            displayName = if (label == null) "Nimiflow " + found.first else "$label (build ${found.first})",
+            displayName = if (label == null) "NimiFusion " + found.first else "$label (build ${found.first})",
             changeLog = found.second.body.orEmpty(),
             tagName = found.second.tagName,
             nodeId = found.second.nodeId,
@@ -96,17 +96,18 @@ object GithubReleases : GithubRepository {
         prereleaseTag: String,
         contentType: String,
     ): GithubFile {
-        if (BuildConfig.DEBUG || prerelease || userName != APK_USERNAME || repository != APK_REPOSITORY)
+        if (!BuildConfig.APP_UPDATES_ENABLED || BuildConfig.DEBUG || prerelease ||
+            userName != APK_USERNAME || repository != APK_REPOSITORY)
             throw NoUpdateAvailableException()
         return withContext(Dispatchers.IO) {
             val request = Request.Builder()
                 .url(NimiflowUpdateSecurity.RELEASES_API)
                 .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "Nimiflow-Updater")
+                .header("User-Agent", "NimiFusion-Updater")
                 .header("Cache-Control", "no-cache")
                 .build()
             client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) throw IOException("Nimiflow update check failed (HTTP ${response.code}).")
+                if (!response.isSuccessful) throw IOException("NimiFusion update check failed (HTTP ${response.code}).")
                 selectRelease(response.body?.string() ?: throw IOException("Empty GitHub response"), BuildConfig.VERSION_CODE)
             }
         }

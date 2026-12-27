@@ -21,6 +21,7 @@ if [[ -n "$task" ]]; then
     --tests 'com.lagradost.cloudstream3.ui.ExtensionHealthTest' \
     --tests 'com.lagradost.cloudstream3.utils.NimiEnginePolicyTest' \
     --tests 'com.lagradost.cloudstream3.utils.NimiflowUpdateSecurityTest' \
+    --tests 'com.lagradost.cloudstream3.utils.NimiFusionFoundationTest' \
     --tests 'com.lagradost.cloudstream3.ui.APIRepositoryObserverTest' \
     --tests 'com.lagradost.cloudstream3.ui.settings.SettingsDashboardLayoutTest' \
     --tests 'com.lagradost.cloudstream3.ui.NimiflowOrbNavigationTest' \

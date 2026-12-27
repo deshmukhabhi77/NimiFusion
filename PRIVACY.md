@@ -1,23 +1,15 @@
-# Nimiflow privacy and data handling
+# NimiFusion foundation privacy and data handling
 
-Version 1.0.0 — production source review. Maintainer: Abhishek Deshmukh, Dhiyugata Systems (under Swaraj Enterprises).
+Foundation alpha 0.1.0-alpha01 — 27 December 2026. This is a source-based description, not a completed device traffic capture or independent privacy certification.
 
-## Local information and permissions
-The app stores information needed for its features, including library/bookmarks, watch history, account and sync settings, downloaded files, extension configuration, caches, and local crash diagnostics. Backups can contain personal information. Keep them private.
+The Kotlin Android app stores library/history, preferences, downloads, extension configuration, caches, and local diagnostics for its existing host features. Backups and logs can contain personal information. NimiFusion's application ID is distinct from Nimiflow and Nimivue; another app's private data is not automatically imported. Exported backups and shared files can remain accessible through Android's permitted file flows.
 
-The existing Android manifest declares network access, file/storage access (including broad storage access for the existing extension and download system), notification access via Android's runtime permission on supported versions, permission to request APK installation, package visibility for compatibility/integration, biometric support, and TV/foreground-service related permissions. Permission availability depends on Android version, settings and user approval. The application permits cleartext connections for inherited provider/player compatibility. Such connections can expose data to the network; use trustworthy HTTPS sources where supported. Some inherited provider/network paths support relaxed certificate validation. Do not treat third-party provider traffic as uniformly secure.
+The inherited manifest and host runtime retain network/file access, notification and APK-installation request capability, package visibility, biometric support, and TV/foreground-service functionality. Android permission and file-picker choices control applicable access. This foundation does not redesign those inherited permissions. Provider traffic can include cleartext or inherited relaxed TLS paths; do not assume all extension traffic has the protections used by the separate app updater.
 
-## Network activity
-The official update discovery client connects to the public GitHub API for this repository over HTTPS. It checks published versions on startup and periodically when enabled (approximately six hours, subject to Android scheduling). GitHub receives normal network request information. If you choose to install an update, the APK is downloaded from an approved Nimiflow release URL, and the app checks package, version and signing certificate before passing it to Android.
+App-update discovery, background checks, and app-update downloads are disabled in this foundation. The app does not query Nimiflow's release channel. Extension management, selected media/image sources, metadata services, optional account/sync services, and casting may still communicate over the network as their features require. These services can receive network requests, IP addresses, credentials/tokens, and playback/sync information needed for their functions. Third-party extensions run within the app's permissions and have their own behaviour and privacy practices.
 
-Other existing features may contact user-selected extension repositories, media/image providers, metadata services, optional account/sync services, casting targets and other devices/services used by the player. These services may process IP addresses, requests, account credentials or tokens, and playback or sync information as required by their functions. Extensions are third-party code; their data handling, network behavior and security vary. Only install trusted extensions and use authorized content.
+The additional Nimivue extension runtime is not loaded in this milestone. No new remote telemetry or crash-reporting service is added by the foundation changes. This does not certify the behaviour of every inherited dependency or installed extension.
 
-The 1.0.0 production changes do not add a remote telemetry or crash-reporting service. This is not a guarantee that all inherited dependencies or installed extensions avoid telemetry. Redact credentials, tokens, URLs containing secrets, and personal information before sharing logs.
+Use app/Android controls to remove downloads, uninstall extensions, or clear storage. Export data before clearing storage or uninstalling. Exported backups and remote account data may require separate deletion. Redact tokens, secret-bearing URLs, and personal information before sharing diagnostics. App support: https://github.com/deshmukhabhi77/NimiFusion/issues.
 
-## Controls
-Manage update checks and update notification permission in Settings > Updates and Backup. Remove downloads and backups using the relevant app or Android file controls. Export any data you wish to keep before clearing app storage or uninstalling. Remote account/sync data and exported backups may need separate deletion. Contact the maintainer via the official repository for app issues; support is not provided by the original CloudStream maintainers.
-
-This notice describes inspected source paths and declared permissions, not a completed traffic capture or independent privacy certification. Review dependency and device network behavior before broad distribution.
-
-### 1.0.1 development change
-The official APK download transport now uses an independent HTTPS client and limits redirect destinations to GitHub release asset hosts. Media-provider network behavior is unchanged. This does not complete the inherited dependency or network-security review.
+The [original Nimiflow privacy notice](docs/nimifusion/UPSTREAM_NIMIFLOW_PRIVACY.md) is preserved as historical source documentation; its production/update-channel statements describe that upstream version.

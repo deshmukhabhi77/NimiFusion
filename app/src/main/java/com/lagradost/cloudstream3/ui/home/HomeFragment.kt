@@ -563,7 +563,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         }
 
         try {
-            val existingId = TvChannelUtils.getChannelId(ctx, getString(R.string.app_name))
+            val existingId = TvChannelUtils.getChannelId(ctx, getString(R.string.nimifusion_app_name))
             if (existingId != null) {
                 Log.d(TAG, "Channel ID: $existingId")
 
@@ -589,7 +589,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         }
 
         try {
-            val existingId = TvChannelUtils.getChannelId(ctx, getString(R.string.app_name))
+            val existingId = TvChannelUtils.getChannelId(ctx, getString(R.string.nimifusion_app_name))
             if (existingId != null) {
                 Log.d(TAG, "Channel ID: $existingId")
                 TvChannelUtils.deleteStoredPrograms(ctx)

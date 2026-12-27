@@ -2042,7 +2042,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         main {
             val channelId =
-                TvChannelUtils.getChannelId(this@MainActivity, getString(R.string.app_name))
+                TvChannelUtils.getChannelId(this@MainActivity, getString(R.string.nimifusion_app_name))
             if (channelId == null) {
                 Log.d("TvChannel", "Channel not found, creating")
                 TvChannelUtils.createTvChannel(this@MainActivity)
@@ -2105,7 +2105,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
     suspend fun checkGithubConnectivity(): Boolean {
         return try {
             app.get(
-                "https://raw.githubusercontent.com/deshmukhabhi77/Nimiflow/experiment-04/connectivitycheck",
+                "https://raw.githubusercontent.com/deshmukhabhi77/NimiFusion/main/connectivitycheck",
                 timeout = 5
             ).text.trim() == "ok"
         } catch (t: Throwable) {

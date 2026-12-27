@@ -142,7 +142,7 @@ object TvChannelUtils {
         val channel = Channel.Builder()
             .setType(TvContractCompat.Channels.TYPE_PREVIEW)
             .setAppLinkIconUri(iconUri)
-            .setDisplayName(context.getString(R.string.app_name))
+            .setDisplayName(context.getString(R.string.nimifusion_app_name))
             .setAppLinkIntent(Intent(Intent.ACTION_VIEW).apply {
                 data = "cloudstreamapp://open".toUri()
             })

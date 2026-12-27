@@ -1,5 +1,7 @@
 # Attribution and licensing
 
+NimiFusion builds on the reviewed Nimiflow v86 source. NimiFusion-specific development is tracked at https://github.com/deshmukhabhi77/NimiFusion; the exact host baseline and component provenance are recorded in [UPSTREAMS.md](UPSTREAMS.md). The original Nimiflow and CloudStream notices below are retained.
+
 Nimiflow is a modified version of CloudStream (recloudstream/cloudstream). The original CloudStream authors and contributors retain copyright over their contributions. The new branding and Nimiflow-specific modifications are maintained by Abhishek Deshmukh, Dhiyugata Systems (under Swaraj Enterprises).
 
 - Original project: https://github.com/recloudstream/cloudstream

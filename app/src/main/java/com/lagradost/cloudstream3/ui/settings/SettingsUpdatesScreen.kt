@@ -85,7 +85,13 @@ object SettingsUpdatesScreen : SearchableSettings {
         return persistentListOf(
             Preference.PreferenceGroup(
                 title = stringResource(R.string.pref_category_app_updates),
-                preferenceItems = persistentListOf(
+                preferenceItems = if (!BuildConfig.APP_UPDATES_ENABLED) persistentListOf(
+                    Preference.PreferenceItem.TextPreference(
+                        title = stringResource(R.string.nimifusion_updates_unavailable),
+                        subtitle = stringResource(R.string.nimifusion_updates_unavailable_summary),
+                        icon = painterResource(R.drawable.mobile_arrow_down_24px),
+                    )
+                ) else persistentListOf(
                     Preference.PreferenceItem.TextPreference(
                         title = stringResource(R.string.check_for_update),
                         subtitle = BuildConfig.VERSION_NAME,

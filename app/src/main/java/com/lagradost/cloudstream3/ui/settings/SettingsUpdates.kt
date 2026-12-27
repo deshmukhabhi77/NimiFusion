@@ -75,6 +75,11 @@ class SettingsUpdates : BasePreferenceFragmentCompat() {
         hideKeyboard()
         setPreferencesFromResource(R.xml.settings_updates, rootKey)
         val settingsManager = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        if (!BuildConfig.APP_UPDATES_ENABLED) {
+            listOf(R.string.auto_update_key, R.string.apk_installer_key, R.string.install_prerelease_key)
+                .forEach { getPref(it)?.isVisible = false }
+            findPreference<androidx.preference.Preference>("nimiflow_manage_update_notifications")?.isVisible = false
+        }
 
         findPreference<androidx.preference.Preference>("nimiflow_manage_update_notifications")?.setOnPreferenceClickListener {
             activity?.let(NimiflowUpdateWorker::requestNotifications)
@@ -237,7 +242,10 @@ class SettingsUpdates : BasePreferenceFragmentCompat() {
         }
 
         getPref(R.string.manual_check_update_key)?.let { pref ->
-            pref.summary = BuildConfig.VERSION_NAME
+            pref.isEnabled = BuildConfig.APP_UPDATES_ENABLED
+            pref.summary = if (BuildConfig.APP_UPDATES_ENABLED) BuildConfig.VERSION_NAME
+                else getString(R.string.nimifusion_updates_unavailable_summary)
+            if (!BuildConfig.APP_UPDATES_ENABLED) pref.title = getString(R.string.nimifusion_updates_unavailable)
             pref.setOnPreferenceClickListener {
                 ioSafe {
                     if (activity?.runAutoUpdate(false) == false) {

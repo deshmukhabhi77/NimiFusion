@@ -517,7 +517,8 @@ object SettingsFragmentScreen : Screen {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = stringResource(R.string.check_for_update),
+                        text = stringResource(if (BuildConfig.APP_UPDATES_ENABLED)
+                            R.string.check_for_update else R.string.nimifusion_updates_unavailable),
                         color = primary,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f),
