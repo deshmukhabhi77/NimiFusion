@@ -9,7 +9,7 @@ import java.io.File
 import java.security.MessageDigest
 import kotlin.coroutines.coroutineContext
 
-internal data class InstalledExtension(val candidate: ExtensionCandidate, val apkPath: String)
+internal data class InstalledExtension(val candidate: ExtensionCandidate, val apkPath: String, val signingHistory: List<String>)
 
 /** Reads only packages installed through Android; never accepts a downloaded path. */
 internal class InstalledExtensionReader(private val context: Context) {
@@ -32,6 +32,7 @@ internal class InstalledExtensionReader(private val context: Context) {
             signing.apkContentsSigners.toList()
         } else info.signatures.orEmpty().toList()
         val signer = signatures.single()
+        val history = if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.signingCertificateHistory?.toList().orEmpty() else signatures
         val file = File(requireNotNull(app.sourceDir))
         require(file.isFile && !file.canWrite()) { "An installed, read-only APK is required" }
         val size = file.length()
@@ -59,7 +60,7 @@ internal class InstalledExtensionReader(private val context: Context) {
                 api, ExtensionMetadata.entryPoints(packageName, metadata.getString("tachiyomi.animeextension.class")),
                 metadata.getInt("aniyomix.contentWarning") > 0 || metadata.getInt("tachiyomi.animeextension.nsfw") == 1,
                 metadata.getBoolean("aniyomix.torrent") || metadata.getInt("tachiyomi.animeextension.torrent") == 1),
-            file.absolutePath,
+            file.absolutePath, history.map { MessageDigest.getInstance("SHA-256").digest(it.toByteArray()).hex() },
         )
     }
 }
