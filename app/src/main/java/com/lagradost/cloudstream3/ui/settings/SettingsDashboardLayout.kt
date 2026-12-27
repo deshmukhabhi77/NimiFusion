@@ -22,7 +22,7 @@ internal object SettingsDashboardLayout {
         Tile(R.id.action_navigation_global_to_navigation_settings_ui,
             R.string.nimiflow_dashboard_appearance, R.string.nimiflow_dashboard_appearance_summary,
             0xFFFDA4AFL, 0xFF983F57L),
-        Tile(R.id.action_navigation_global_to_navigation_settings_extensions,
+        Tile(R.id.action_navigation_global_to_navigation_settings_extension_systems,
             R.string.pref_category_extensions, R.string.nimiflow_dashboard_extensions,
             0xFFFDBA74L, 0xFF8C4B11L),
         Tile(R.id.action_navigation_global_to_navigation_settings_account,

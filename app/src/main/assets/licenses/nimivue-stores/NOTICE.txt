@@ -1,0 +1,6 @@
+Nimivue store wire-model contracts adapted from Nimivue-Development commit 19a4a194a79678bb23b01abc7183b8c808cee8c4. Original Aniyomi, Mihon and Tachiyomi notices are retained in the adjacent nimivue-source-api assets.
+
+kotlinx.serialization protobuf 1.11.0 — Kotlin/kotlinx.serialization contributors, Apache License 2.0.
+https://github.com/Kotlin/kotlinx.serialization/tree/v1.11.0
+
+The combined NimiFusion distribution retains the host GPL-3.0 license and applicable component notices.

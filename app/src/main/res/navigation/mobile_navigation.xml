@@ -700,4 +700,14 @@
         android:name="com.lagradost.cloudstream3.ui.EasterEggMonkeFragment"
         android:label="EasterEggMonkeFragment"
         tools:layout="@layout/fragment_easter_egg_monke" />
+    <fragment android:id="@+id/navigation_settings_extension_systems"
+        android:name="com.lagradost.cloudstream3.ui.settings.nimivue.ExtensionSystemsFragment"
+        android:label="@string/nimivue_extensions_title" />
+    <fragment android:id="@+id/navigation_settings_nimivue_stores"
+        android:name="com.lagradost.cloudstream3.ui.settings.nimivue.NimivueStoresFragment"
+        android:label="@string/nimivue_stores_title" />
+    <action android:id="@+id/action_navigation_global_to_navigation_settings_extension_systems"
+        app:destination="@id/navigation_settings_extension_systems" />
+    <action android:id="@+id/action_navigation_global_to_navigation_settings_nimivue_stores"
+        app:destination="@id/navigation_settings_nimivue_stores" />
 </navigation>

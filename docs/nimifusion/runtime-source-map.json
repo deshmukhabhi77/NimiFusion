@@ -245,5 +245,27 @@
       "path": "app/src/main/java/eu/kanade/tachiyomi/util/system/ChildFirstPathClassLoader.kt",
       "blob_sha": "0823e765dc90fae3d7296d5cb8a285d288a5e0c8"
     }
+  ],
+  "store_model_and_service_references": [
+    {
+      "path": "data/src/main/java/mihon/data/extension/anime/model/NetworkAnimeExtensionStore.kt",
+      "blob_sha": "3d609d61c18093ab0b75d828bd621c4700182e67"
+    },
+    {
+      "path": "data/src/main/java/mihon/data/extension/anime/model/NetworkLegacyAnimeExtensionRepo.kt",
+      "blob_sha": "0e03d84fe248641d167fdbf86128db56bc4cc56d"
+    },
+    {
+      "path": "data/src/main/java/mihon/data/extension/anime/model/NetworkLegacyAnimeExtension.kt",
+      "blob_sha": "771091290dec40ae95fa7ec70d16c31571b1906f"
+    },
+    {
+      "path": "data/src/main/java/mihon/data/extension/anime/service/AnimeExtensionStoreService.kt",
+      "blob_sha": "63cb4db4e7e28a9aa5c63115184a284dc77b2c64"
+    },
+    {
+      "path": "app/src/main/java/eu/kanade/tachiyomi/extension/ExtensionInstallSecurityPolicy.kt",
+      "blob_sha": "bc9066a59801066fb918c808d7946f8dff2feb3b"
+    }
   ]
 }

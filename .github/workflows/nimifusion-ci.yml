@@ -41,7 +41,8 @@ jobs:
           python3 .github/scripts/verify-nimiflow-branding.py
           python3 .github/scripts/verify-orb-navigation.py
           python3 .github/scripts/verify-orb-cinema.py
-      - name: Run 68 required regressions
+          python3 .github/scripts/verify-extension-systems.py
+      - name: Run 111 required regressions
         run: |
           bash .github/scripts/nimiflow-regression.sh
           python3 .github/scripts/verify-regression-results.py
@@ -62,6 +63,7 @@ jobs:
             app/build/test-results/
             nimivue-source-api/build/test-results/
             nimivue-runtime/build/test-results/
+            nimivue-stores/build/test-results/
             build/foundation-*.json
           retention-days: 7
           if-no-files-found: error
@@ -74,6 +76,7 @@ jobs:
             app/build/test-results/
             nimivue-source-api/build/test-results/
             nimivue-runtime/build/test-results/
+            nimivue-stores/build/test-results/
             build/nimiflow-test-task-list.txt
           retention-days: 7
           if-no-files-found: ignore

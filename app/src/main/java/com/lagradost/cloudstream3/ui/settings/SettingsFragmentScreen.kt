@@ -191,7 +191,7 @@ object SettingsFragmentScreen : Screen {
         ),
         SettingsNavigation(
             title = R.string.pref_category_extensions,
-            navigation = R.id.action_navigation_global_to_navigation_settings_extensions,
+            navigation = R.id.action_navigation_global_to_navigation_settings_extension_systems,
             screen = null,
             icon = R.drawable.extension_24px,
             subtitle = persistentListOf(R.string.add_repository)

@@ -1,6 +1,6 @@
 # Nimivue compatibility spike
 
-This increment adds an Android source API and a dormant installed-extension runtime. It does not enable a second browsing tab, store manager, downloader, installer or playback adapter. `NIMIVUE_EXTENSIONS_ENABLED` remains false in every app variant. The host boundary returns before setting up services while that flag is false.
+This increment adds an Android source API and a dormant installed-extension runtime. This original increment does not enable a second browsing tab or playback adapter. The subsequent [store milestone](STORES.md) implements the store manager, reviewed downloader and Android installer handoff without activating source execution. `NIMIVUE_EXTENSIONS_ENABLED` remains false in every app variant. The host boundary returns before setting up services while that flag is false.
 
 ## Reviewed source
 
@@ -32,4 +32,4 @@ The new targeted suite contains 25 tests, in addition to the 43 host regressions
 
 Three binary probes compile against minimal historical Video constructor declarations and then execute the resulting probe bytecode against the real ported API, without shipping the compile-only stubs in the runtime class path. These exercise API-14, API-16 and API-17 model constructor descriptors. They are not complete real-extension compatibility tests or Android DEX-loading tests.
 
-CI must pass all 68 regressions, build debug and unsigned release APKs, and confirm the same 44 baseline native entries. Before enabling the backend, add and test store parsers, publisher/artifact review UI, Android installation, extension lifecycle observers, real APK fixtures for each API generation on Android, preference/cookie persistence, source diagnostics and the browsing adapter. Before playback, implement capability-aware Media3 conversion and complete signed-device/lock-unlock/Play Protect checks.
+The original runtime gate has 68 regressions; the subsequent store milestone adds 43, for a current total of 111. CI must pass the full regression gate, build debug and unsigned release APKs, and confirm the same 44 baseline native entries. The store parsers, publisher/artifact review UI and Android installation handoff are now implemented in the store milestone. Before enabling the backend, complete Android installation tests, extension lifecycle observers, real APK fixtures for each API generation on Android, preference/cookie persistence, source diagnostics and the browsing adapter. Before playback, implement capability-aware Media3 conversion and complete signed-device/lock-unlock/Play Protect checks.
