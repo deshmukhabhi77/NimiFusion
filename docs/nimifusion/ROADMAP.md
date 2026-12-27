@@ -2,7 +2,7 @@
 
 The app remains a Kotlin Android project. Nimiflow is the host; both extension systems retain separate store management and browsing.
 
-Current checkpoint: the unchanged host baseline has been verified. The [foundation implementation](FOUNDATION.md) separates app identity and disables app updates while signing is unprovisioned. Its local 43-test regression gate and retained artwork/navigation checks pass. Packaged APK checks and CI are required before calling the build checkpoint complete; physical-device checks remain pending. The second extension runtime has not been integrated yet.
+Current checkpoint: the host baseline and [foundation implementation](FOUNDATION.md) passed their build/CI gates. The [compatibility spike](RUNTIME.md) adds the selected anime source API and an artifact-reviewed installed-APK loader behind the disabled backend flag. Its 25 new tests join the 43 host regressions. Store parsing, user review/installation screens, real APK execution on Android, browsing and playback integration remain open; this is not a completed dual-backend app.
 
 1. **Baseline checkpoint:** verify published source/APK, execute the 40 targeted regressions, and build the unchanged unsigned release. Record physical-device measurements separately.
 2. **New app foundation:** dedicated NimiFusion app ID/label, update endpoint, signing configuration, CI, and a disabled-by-default additional-backend flag. Verify side-by-side installation and host playback.

@@ -301,6 +301,7 @@ dependencies {
 
     implementation(project(":library"))
     implementation(project(":shared"))
+    implementation(project(":nimivue-runtime"))
 }
 
 tasks.register<Jar>("androidSourcesJar") {

@@ -34,3 +34,5 @@ else
   exit 1
 fi
 
+bash .github/scripts/nimiflow-gradle.sh :nimivue-source-api:testDebugUnitTest :nimivue-runtime:testDebugUnitTest --console=plain
+
