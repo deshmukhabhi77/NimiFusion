@@ -61,3 +61,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "NimiFusion"
 include(":app", ":shared", ":library", ":docs", ":desktopApp")
+include(":nimivue-source-api", ":nimivue-runtime")

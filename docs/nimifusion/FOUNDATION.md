@@ -14,7 +14,7 @@ Version is `0.1.0-alpha01`, version code 1. The preview flavor adds its existing
 
 The existing Nimiflow/Cloudstream extension runtime and Media3 player remain the host. The externally referenced `com.lagradost.cloudstream3` API namespace and library source are retained. Existing Nimi artwork is retained in this foundation milestone. User-facing app labels, source/support links, backup names, and update identity now refer to NimiFusion.
 
-`NIMIVUE_EXTENSIONS_ENABLED` is compiled as false. No additional runtime is loaded or presented as a working tab. That implementation is the next integration milestone.
+`NIMIVUE_EXTENSIONS_ENABLED` is compiled as false. The subsequent [compatibility spike](RUNTIME.md) includes a source API and installed-APK loader, but no additional runtime is activated or presented as a working tab. Store/review UI and Android-device execution checks are still required before enabling it.
 
 ## App updates
 
@@ -39,6 +39,6 @@ Debug APKs use Android's development signing configuration and are for testing. 
 
 The NimiFusion CI workflow runs on pull requests to `main`, pushes to `main`, and manual dispatch. It uses pinned actions, read-only repository permissions, no signing secrets, JDK 17, pinned Android SDK packages, one Gradle worker, and a 2 GiB Gradle heap with in-process Kotlin compilation. No release/OTA publication job is included.
 
-Required checks include the 40 inherited regressions plus three foundation tests, retained artwork/navigation checks, debug and unsigned release builds, and packaged-APK validation. The latter checks app IDs, labels, version, provider/task-affinity isolation, expected signing state, 16 KB ZIP alignment, and exact equality of all 44 native entries with the reviewed baseline inventory. ZIP alignment does not replace full ELF/device validation.
+Required checks include the 40 inherited regressions plus three foundation tests and 25 compatibility-spike tests, retained artwork/navigation checks, debug and unsigned release builds, and packaged-APK validation. The latter checks app IDs, labels, version, provider/task-affinity isolation, expected signing state, 16 KB ZIP alignment, and exact equality of all 44 native entries with the reviewed baseline inventory. ZIP alignment does not replace full ELF/device validation.
 
 CI uploads test candidates and evidence for seven days. Release APKs remain unsigned in this workflow. Physical-device side-by-side installation, lock/unlock playback, memory/frame measurements, and Play Protect acceptance of a signed combined build remain separate device checks.

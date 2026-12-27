@@ -2,7 +2,7 @@
 
 Native Android development in Kotlin, based on Nimiflow, with planned support for two extension systems inside one app.
 
-**Development status:** foundation alpha `0.1.0-alpha01` has its own app identity and build pipeline. It retains the verified Nimiflow player and extension runtime. The second extension engine and its browsing tab are not implemented yet. App updates are disabled pending a reviewed signed release.
+**Development status:** foundation alpha `0.1.0-alpha01` has its own app identity and build pipeline. It retains the verified Nimiflow player and extension runtime. A dormant [Nimivue source API and installed-APK loader](docs/nimifusion/RUNTIME.md) is included behind the disabled backend flag; its stores, browsing tab and playback adapter are not implemented yet. App updates are disabled pending a reviewed signed release.
 
 ## Planned experience
 

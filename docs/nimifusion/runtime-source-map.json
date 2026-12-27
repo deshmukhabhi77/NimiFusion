@@ -1,0 +1,249 @@
+{
+  "donor_repository": "deshmukhabhi77/Nimivue-Development",
+  "donor_commit": "19a4a194a79678bb23b01abc7183b8c808cee8c4",
+  "history_imported": false,
+  "files": [
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/AnimeCatalogueSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/AnimeCatalogueSource.kt",
+      "source_blob_sha": "b67fab8d3c348ae3970de5649953be965b3bce5a",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/AnimeSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/AnimeSource.kt",
+      "source_blob_sha": "cd87f843cad70812f21867e7cb2951c5f1fe10ce",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/AnimeSourceFactory.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/AnimeSourceFactory.kt",
+      "source_blob_sha": "ca5755b6ea9ec37520d656ae2c795cccfae1861e",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/ConfigurableAnimeSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/ConfigurableAnimeSource.kt",
+      "source_blob_sha": "6f7ef7d02b33cc1b2dc03c357088222d4d2509b4",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/UnmeteredSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/UnmeteredSource.kt",
+      "source_blob_sha": "840a223a822fe53ea6f7a3f56a57396d94d5a120",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeFilter.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeFilter.kt",
+      "source_blob_sha": "5aec21e7ce65c044256813ad297708c093bc8a0f",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeFilterList.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeFilterList.kt",
+      "source_blob_sha": "4304d187ebdbd35dea88ccc6a2c94fc7b9ff9e64",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeRelation.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeRelation.kt",
+      "source_blob_sha": "54b884fd52e412e5052cb846d7d668818d7844fc",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeUpdateStrategy.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/AnimeUpdateStrategy.kt",
+      "source_blob_sha": "af520dbfb0d67652a6426c3060231eb7902cf5aa",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/AnimesPage.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/AnimesPage.kt",
+      "source_blob_sha": "01237e199550c74d2a0982a7b949d8baa20c7c0e",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/FetchType.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/FetchType.kt",
+      "source_blob_sha": "b42f0110d3e4b2a3b90b57dab87fa0d229162ec3",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/Hoster.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/Hoster.kt",
+      "source_blob_sha": "0e814d82a22bb2fe517cf35242fe9b71697108cc",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/HttpServer.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/HttpServer.kt",
+      "source_blob_sha": "046b4de216858f8e203162a7221616b04b1f47f2",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/SAnime.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/SAnime.kt",
+      "source_blob_sha": "677ca37bb519394d89e1c40c51842fc8c258ae16",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/SAnimeEpisodeUpdate.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/SAnimeEpisodeUpdate.kt",
+      "source_blob_sha": "e5f595e6229a3e4baef6e3b2b289036f7cd149e3",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/SAnimeImpl.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/SAnimeImpl.kt",
+      "source_blob_sha": "bcb9bb8d9434f8c8065faa9e1155b35c18697a7e",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/SAnimeSeasonUpdate.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/SAnimeSeasonUpdate.kt",
+      "source_blob_sha": "8404b901e9035d2cdfb599cb3c3b86dbab056158",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/SEpisode.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/SEpisode.kt",
+      "source_blob_sha": "a8659632a46ca9625db9d2291b49a33d6be813ee",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/SEpisodeImpl.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/SEpisodeImpl.kt",
+      "source_blob_sha": "8c9c9858493b91308e40f2a208b403ca9923fea3",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/ThumbnailInfo.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/ThumbnailInfo.kt",
+      "source_blob_sha": "5ab54e70bcd999605eaa86aa111c0f50462efc29",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/model/Video.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/model/Video.kt",
+      "source_blob_sha": "8c582c3726e8bf8f20b382671c89a60c94da4205",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/online/AnimeHttpSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/online/AnimeHttpSource.kt",
+      "source_blob_sha": "63f69a570186d521e3d9e4f3013c7f1123813268",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/online/ParsedAnimeHttpSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/online/ParsedAnimeHttpSource.kt",
+      "source_blob_sha": "54aba1a884d94c2d4ac123ee96e63b9f28323853",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/online/ResolvableAnimeSource.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/online/ResolvableAnimeSource.kt",
+      "source_blob_sha": "65cb4ef83dfc5e9c2b931ff7b13addf60a747559",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/animesource/utils/Preferences.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/utils/Preferences.kt",
+      "source_blob_sha": "bd3759f4ccfa6eedd1ede755056894849fde3905",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/util/JsonExtensions.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/util/JsonExtensions.kt",
+      "source_blob_sha": "66c1856ad0e80b09260e5d4ff2e1504e4e675b69",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/util/JsoupExtensions.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/util/JsoupExtensions.kt",
+      "source_blob_sha": "6c166448a5a071251d5659900319b1fce1497fc3",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/commonMain/kotlin/eu/kanade/tachiyomi/util/VideoInfo.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/util/VideoInfo.kt",
+      "source_blob_sha": "485e13af2b0ecc31109a1d9b2201a413dd10593d",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/androidMain/kotlin/eu/kanade/tachiyomi/animesource/PreferenceScreen.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/animesource/PreferenceScreen.kt",
+      "source_blob_sha": "8b5a7701875de5b0ac2a57bed4986d2b421ba17b",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "source-api/src/androidMain/kotlin/eu/kanade/tachiyomi/util/RxExtension.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/util/RxExtension.kt",
+      "source_blob_sha": "43fe01d8375a85659f16b614bb1b2418c96600f6",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/eu/kanade/tachiyomi/network/Requests.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/network/Requests.kt",
+      "source_blob_sha": "5a04a51dee856d36560fae518561911811a7d490",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/eu/kanade/tachiyomi/network/OkHttpExtensions.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/network/OkHttpExtensions.kt",
+      "source_blob_sha": "5b40837bfd4a1f8a3b46135077331b38c11bf58b",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/eu/kanade/tachiyomi/network/HttpException.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/network/HttpException.kt",
+      "source_blob_sha": "f0575b24c203e35e4b20e58354a701a63194b58e",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/eu/kanade/tachiyomi/network/ProgressListener.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/network/ProgressListener.kt",
+      "source_blob_sha": "2e219895feef290ad2bfb18f5725fb77b53b355b",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/eu/kanade/tachiyomi/network/ProgressResponseBody.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/network/ProgressResponseBody.kt",
+      "source_blob_sha": "6ba53b19771e19c76ed0522f1693823faf074e91",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/tachiyomi/core/common/util/lang/RxCoroutineBridge.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/tachiyomi/core/common/util/lang/RxCoroutineBridge.kt",
+      "source_blob_sha": "d6f521cc01eb0caa32033b638471befb4c1e3627",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/eu/kanade/tachiyomi/network/AndroidCookieJar.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/eu/kanade/tachiyomi/network/AndroidCookieJar.kt",
+      "source_blob_sha": "f9322e840fedeb79f2152884b41c8817643e2f74",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    },
+    {
+      "source": "core/common/src/main/java/mihon/core/common/extensions/JsonObject.kt",
+      "destination": "nimivue-source-api/src/main/kotlin/mihon/core/common/extensions/JsonObject.kt",
+      "source_blob_sha": "d7d17b164486fca1d10f00111faf13ef3a86920a",
+      "modifications": "Android-only compatibility port; see RUNTIME.md and file change notice."
+    }
+  ],
+  "reviewed_loader_references": [
+    {
+      "path": "app/src/main/java/eu/kanade/tachiyomi/extension/anime/util/AnimeExtensionLoader.kt",
+      "blob_sha": "b58f9a44a6d075bd156e71af18a221552f1edcf9"
+    },
+    {
+      "path": "app/src/main/java/eu/kanade/tachiyomi/extension/ExtensionArtifactIdentity.kt",
+      "blob_sha": "8602c58912c2c98d24a81b030ed13e053dc5e5cc"
+    },
+    {
+      "path": "app/src/main/java/eu/kanade/tachiyomi/util/system/ChildFirstPathClassLoader.kt",
+      "blob_sha": "0823e765dc90fae3d7296d5cb8a285d288a5e0c8"
+    }
+  ]
+}

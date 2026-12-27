@@ -4,6 +4,11 @@ import sys
 import xml.etree.ElementTree as ET
 
 expected = {
+    "com.dhiyugata.nimifusion.sourceapi.SourceCompatibilityTest": 8,
+    "com.dhiyugata.nimifusion.sourceapi.VideoBinaryCompatibilityTest": 3,
+    "com.dhiyugata.nimifusion.sourceapi.NetworkBridgeTest": 3,
+    "com.dhiyugata.nimifusion.runtime.ExtensionPolicyTest": 8,
+    "com.dhiyugata.nimifusion.runtime.SourceFactoryTest": 3,
     "com.lagradost.cloudstream3.utils.NimiFusionFoundationTest": 3,
     "com.lagradost.cloudstream3.ui.player.DecoderRecoveryPolicyTest": 5,
     "com.lagradost.cloudstream3.ui.ExtensionHealthTest": 6,
@@ -16,7 +21,9 @@ expected = {
 }
 observed = {name: set() for name in expected}
 bad = []
-for path in Path("app/build/test-results").rglob("TEST-*.xml"):
+paths = [path for module in ("app", "nimivue-source-api", "nimivue-runtime")
+         for path in Path(module, "build/test-results").rglob("TEST-*.xml")]
+for path in paths:
     root = ET.parse(path).getroot()
     for case in root.iter("testcase"):
         cls = case.get("classname", "")

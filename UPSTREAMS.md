@@ -17,6 +17,6 @@ The published source ZIP and the baseline checkout matched for all 1,647 tracked
 
 ## Additional extension engine
 
-Aniyomi-compatible video extension support is planned. No additional extension-runtime source, private repository history, build credentials, or signing infrastructure is included by this checkpoint. Record the exact reviewed donor components and source/licence notices here when that integration is implemented.
+The dormant [Nimivue compatibility spike](docs/nimifusion/RUNTIME.md) ports selected anime API and HTTP/Rx helpers from reviewed Nimivue-Development commit `19a4a194a79678bb23b01abc7183b8c808cee8c4`. Its [source map](docs/nimifusion/runtime-source-map.json) identifies the reviewed files and original blobs. The donor's Apache-2.0 text and NOTICE, Injekt MIT text and NanoHTTPD BSD text are packaged in license assets. Private Git history, build credentials, signing infrastructure, donor app/database/updater and MPV/native player are excluded. The new host runtime is disabled pending store/review UI and Android-device compatibility testing.
 
 Modules and class loaders organize compatibility; they do not create a security sandbox for extensions.
