@@ -117,6 +117,10 @@ jobs:
           packages: ''
       - name: Install pinned SDK and AOSP image
         run: sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      - name: Install synthetic media encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
       - name: Build isolated synthetic fixtures
         run: |
           chmod +x gradlew
