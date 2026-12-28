@@ -8,23 +8,25 @@ printf 'no\n' | avdmanager create avd --force --name nimifusion-browse --package
 "$ANDROID_HOME/emulator/emulator" -avd nimifusion-browse -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > build/browsing-emulator.log 2>&1 &
 emulator_pid=$!
 cleanup() {
-  adb logcat -d > build/browsing-logcat.txt 2>&1 || true
-  adb emu kill || true
+  timeout 15 adb logcat -d > build/browsing-logcat.txt 2>&1 || true
+  timeout 10 adb emu kill || true
   kill "$emulator_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
 timeout 300 adb wait-for-device
 booted=false
 for attempt in $(seq 1 120); do
-  if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then booted=true; break; fi
+  if ! kill -0 "$emulator_pid" 2>/dev/null; then tail -80 build/browsing-emulator.log; exit 1; fi
+  if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]]; then booted=true; break; fi
   sleep 2
 done
 [[ "$booted" == true ]]
-adb shell input keyevent 82
+echo 'AOSP boot completed; installing synthetic fixtures.'
+timeout 30 adb shell input keyevent 82
 for level in 14 16 17; do
-  adb install -r -t "nimivue-fixtures/build/outputs/apk/api${level}/debug/nimivue-fixtures-api${level}-debug.apk"
+  timeout 90 adb install -r -t "nimivue-fixtures/build/outputs/apk/api${level}/debug/nimivue-fixtures-api${level}-debug.apk"
 done
-bash .github/scripts/nimiflow-gradle.sh :nimivue-runtime:connectedDebugAndroidTest --console=plain
+timeout 900 bash .github/scripts/nimiflow-gradle.sh :nimivue-runtime:connectedDebugAndroidTest --console=plain
 python3 - <<'PY'
 from pathlib import Path
 import xml.etree.ElementTree as ET
