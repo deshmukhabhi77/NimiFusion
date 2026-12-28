@@ -41,3 +41,8 @@ assert find_id(graph, "navigation_nimivue").get(android + "name").endswith("Nimi
 home = Path("app/src/main/java/com/lagradost/cloudstream3/ui/home/HomeFragment.kt").read_text()
 assert "activity.navigate(R.id.navigation_search)" in home
 assert "homePreviewSearchButton.isGone = false" in home
+phone_header = Path("app/src/main/java/com/lagradost/cloudstream3/ui/home/HomeParentItemAdapterPreview.kt").read_text()
+assert "homeSearch.setOnSearchClickListener { activity.navigate(R.id.navigation_search) }" in phone_header
+assert "activity.navigate(R.id.navigation_search, SearchFragment.newInstance(query))" in phone_header
+activity = Path("app/src/main/java/com/lagradost/cloudstream3/MainActivity.kt").read_text()
+assert "selectedItemId =\n                            R.id.navigation_search" not in activity

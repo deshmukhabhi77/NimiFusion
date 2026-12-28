@@ -22,7 +22,7 @@ sealed interface ExtensionLoadResult {
     enum class Reason { INVALID_PACKAGE, CONTENT_DISABLED, UNSUPPORTED_TORRENT, INCOMPATIBLE_SOURCE }
 }
 
-/** Dormant compatibility runtime. Store/download/install and player routing are separate milestones. */
+/** Installed-source runtime. The host controls preview activation; playback routing is separate. */
 class NimivueRuntime private constructor(private val app: Application) : BrowserSourceAccess {
     private val reader = InstalledExtensionReader(app)
     private val approvals = ArtifactApprovalStore(app)
@@ -92,7 +92,7 @@ class NimivueRuntime private constructor(private val app: Application) : Browser
         }
     }
 
-    /** Revalidate installed identity and approval before handing a source to a future browsing adapter. */
+    /** Revalidate installed identity and approval before and after a browsing operation. */
     suspend fun <T> withSource(key: SourceKey, operation: suspend (AnimeSource) -> T): T = withContext(Dispatchers.IO) {
         require(key.backend == "nimivue")
         val (candidate, source) = mutex.withLock {

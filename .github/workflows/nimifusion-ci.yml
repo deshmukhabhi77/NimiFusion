@@ -67,6 +67,20 @@ jobs:
             build/foundation-*.json
           retention-days: 7
           if-no-files-found: error
+      - name: Build explicit experimental debug browsing preview
+        run: |
+          bash .github/scripts/nimiflow-gradle.sh -PnimivuePreview=true :app:assembleStableDebug --console=plain
+          python3 .github/scripts/verify-browsing-flags.py
+          python3 .github/scripts/verify-nimifusion-apk.py app/build/outputs/apk/stable/debug/app-stable-debug.apk --debug --output build/browsing-preview.json
+      - name: Upload experimental browsing preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NimiFusion-browsing-preview-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/stable/debug/*.apk
+            build/browsing-preview.json
+          retention-days: 7
+          if-no-files-found: error
       - name: Upload failed-check diagnostics
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

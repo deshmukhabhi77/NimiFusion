@@ -10,6 +10,8 @@ Normal debug and every release build keep `NIMIVUE_EXTENSIONS_ENABLED=false`. Fo
 ./gradlew -PnimivuePreview=true :app:assembleStableDebug
 ```
 
+Successful CI runs also provide a `NimiFusion-browsing-preview-<commit>` artifact. This is a development APK with an ephemeral debug signing key, not a production release or OTA update. CI checks both generated flags: preview debug true, release false, with app updates false in both.
+
 Install a source through Settings → Extensions → Nimivue stores and explicitly review/trust the installed APK. Open Nimivue and refresh its approved sources. The preview loads only packages whose exact installed APK is still approved and whose publisher matches a current store enrollment. It does not auto-approve already installed extensions. Unsupported/torrent and adult extensions are excluded. Removing a store or revoking trust prevents subsequent source operations; package/version/bytes changes require fresh approval. Discovery checks installed metadata without downloading indexes or executing source code.
 
 Source selection exposes Popular, Latest when supported, source-scoped search, explicit pagination, title details, seasons, and episodes. Episodes are displayed without a playback action; the Media3 adapter is the next milestone. This preview does not add Nimivue items to the host library or downloads.
