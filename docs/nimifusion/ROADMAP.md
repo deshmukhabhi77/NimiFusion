@@ -2,7 +2,7 @@
 
 The app remains a Kotlin Android project. Nimiflow is the host; both extension systems retain separate store management and browsing.
 
-Current checkpoint: the host/foundation and dormant runtime milestones are merged. The [store milestone](STORES.md) adds legacy/modern JSON, protobuf/gzip catalogs, separate extension-system settings, reviewed Android installation and exact installed-artifact approval. Its 43 new store tests join the previous 68 regressions. Real Android installation/permission/lifecycle tests, source browsing and playback integration remain open; the additional execution backend is disabled.
+Current checkpoint: the host/foundation, runtime and store milestones are implemented. The [browsing preview](BROWSING.md) adds separate tabs, approved-source discovery, source-scoped search/pagination and title/season/episode screens. Its 12 tests join the previous 111 regressions, with a separate installed synthetic-APK test job. Execution requires an explicit debug build opt-in; every release keeps it disabled. Playback conversion, shared Nimivue data and physical-device validation remain open.
 
 1. **Baseline checkpoint:** verify published source/APK, execute the 40 targeted regressions, and build the unchanged unsigned release. Record physical-device measurements separately.
 2. **New app foundation:** dedicated NimiFusion app ID/label, update endpoint, signing configuration, CI, and a disabled-by-default additional-backend flag. Verify side-by-side installation and host playback.

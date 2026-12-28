@@ -9,7 +9,10 @@ plugins {
 android {
     namespace = "com.dhiyugata.nimifusion.runtime"
     compileSdk = libs.versions.compileSdk.get().toInt()
-    defaultConfig { minSdk = libs.versions.minSdk.get().toInt() }
+    defaultConfig {
+        minSdk = libs.versions.minSdk.get().toInt()
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -25,4 +28,6 @@ dependencies {
     api(project(":nimivue-source-api"))
     implementation(libs.core.ktx)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation("androidx.test:runner:1.7.0")
 }

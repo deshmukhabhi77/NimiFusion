@@ -26,9 +26,23 @@ assert nav.get(app + "itemActiveIndicatorStyle") == "@style/NimiflowOrbIndicator
 assert find_id(phone, "cast_mini_controller_holder").get(app + "layout_constraintBottom_toTopOf") == "@id/nav_dock_container"
 menu = read("menu/nimiflow_bottom_nav.xml")
 assert [x.get(android + "id").split("/")[-1] for x in menu.findall("item")] == [
-    "navigation_home", "navigation_search", "navigation_library", "navigation_downloads", "navigation_settings"
+    "navigation_home", "navigation_nimivue", "navigation_library", "navigation_downloads", "navigation_settings"
 ]
 for path in ("values/nimiflow_navigation.xml", "drawable/nimiflow_orb_dock_background.xml",
              "color/nimiflow_orb_icon.xml", "color/nimiflow_orb_label.xml"):
     read(path)
 print("Floating Orb navigation resource contract passed.")
+
+legacy = read("menu/bottom_nav_menu.xml")
+assert [x.get(android + "id").split("/")[-1] for x in legacy.findall("item")] == [x.get(android + "id").split("/")[-1] for x in menu.findall("item")]
+graph = read("navigation/mobile_navigation.xml")
+assert find_id(graph, "navigation_search").get(android + "name").endswith("SearchFragment")
+assert find_id(graph, "navigation_nimivue").get(android + "name").endswith("NimivueBrowseFragment")
+home = Path("app/src/main/java/com/lagradost/cloudstream3/ui/home/HomeFragment.kt").read_text()
+assert "activity.navigate(R.id.navigation_search)" in home
+assert "homePreviewSearchButton.isGone = false" in home
+phone_header = Path("app/src/main/java/com/lagradost/cloudstream3/ui/home/HomeParentItemAdapterPreview.kt").read_text()
+assert "homeSearch.setOnSearchClickListener { activity.navigate(R.id.navigation_search) }" in phone_header
+assert "activity.navigate(R.id.navigation_search, SearchFragment.newInstance(query))" in phone_header
+activity = Path("app/src/main/java/com/lagradost/cloudstream3/MainActivity.kt").read_text()
+assert "selectedItemId =\n                            R.id.navigation_search" not in activity

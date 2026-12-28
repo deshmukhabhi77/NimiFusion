@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="tachiyomi.animeextension" android:required="false" />
+    <application android:label="NimiFusion synthetic fixture" android:testOnly="true" android:allowBackup="false" android:hasCode="true">
+        <meta-data android:name="aniyomix.extensionLib" android:value="${extensionApi}" />
+        <meta-data android:name="tachiyomi.animeextension.class" android:value="org.nimifusion.fixture.FixtureFactory" />
+    </application>
+</manifest>

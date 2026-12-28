@@ -355,12 +355,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                                 logError(t)
                                 query
                             }
-                        // Use both navigation views to support both layouts.
-                        // It might be better to use the QuickSearch.
-                        activity?.findViewById<BottomNavigationView>(R.id.nav_view)?.selectedItemId =
-                            R.id.navigation_search
-                        activity?.findViewById<NavigationRailView>(R.id.nav_rail_view)?.selectedItemId =
-                            R.id.navigation_search
+                        navigate(R.id.navigation_search)
                     } else if (safeURI(str)?.scheme == APP_STRING_PLAYER) {
                         val uri = str.toUri()
                         val name = uri.getQueryParameter("name")
@@ -512,6 +507,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         val isNavVisible = listOf(
             R.id.navigation_home,
+            R.id.navigation_nimivue,
             R.id.navigation_search,
             R.id.navigation_library,
             R.id.navigation_downloads,
@@ -526,6 +522,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
             R.id.navigation_settings_account,
             R.id.navigation_settings_providers,
             R.id.navigation_settings_general,
+            R.id.navigation_settings_extension_systems,
+            R.id.navigation_settings_nimivue_stores,
             R.id.navigation_settings_extensions,
             R.id.navigation_settings_plugins,
             R.id.navigation_test_providers,
@@ -534,6 +532,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
 
         /*val dontPush = listOf(
             R.id.navigation_home,
+            R.id.navigation_nimivue,
             R.id.navigation_search,
             R.id.navigation_results_phone,
             R.id.navigation_results_tv,
@@ -584,6 +583,11 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
              * highlight the wrong one in UI.
              */
             when (destination.id) {
+                R.id.navigation_search -> {
+                    navRailView.menu.findItem(R.id.navigation_home).isChecked = true
+                    navView.menu.findItem(R.id.navigation_home).isChecked = true
+                }
+
                 in listOf(
                     R.id.navigation_downloads,
                     R.id.navigation_download_child,
@@ -603,6 +607,8 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                     R.id.navigation_settings_account,
                     R.id.navigation_settings_providers,
                     R.id.navigation_settings_general,
+                    R.id.navigation_settings_extension_systems,
+                    R.id.navigation_settings_nimivue_stores,
                     R.id.navigation_settings_extensions,
                     R.id.navigation_settings_plugins,
                     R.id.navigation_test_providers
@@ -795,6 +801,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 for (focusView in arrayOf(
                     R.id.navigation_downloads,
                     R.id.navigation_home,
+                    R.id.navigation_nimivue,
                     R.id.navigation_search,
                     R.id.navigation_library,
                     R.id.navigation_settings,
@@ -1829,6 +1836,7 @@ class MainActivity : AppCompatActivity(), ColorPickerDialogListener, BiometricCa
                 R.id.nav_footer_profile_card
             for (id in arrayOf(
                 R.id.navigation_home,
+                R.id.navigation_nimivue,
                 R.id.navigation_search,
                 R.id.navigation_library,
                 R.id.navigation_downloads,

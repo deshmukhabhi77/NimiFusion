@@ -1,0 +1,18 @@
+<resources>
+    <string name="nimiflow_tab">Nimiflow</string>
+    <string name="nimivue_tab">Nimivue</string>
+    <string name="nimivue_sources">Approved sources</string>
+    <string name="nimivue_sources_unavailable">%1$d approved extension(s) could not load. Check compatibility or review an updated APK in Stores.</string>
+    <string name="nimivue_browse_disabled">Nimivue browsing is available in the experimental debug preview. This build supports store management and extension review.</string>
+    <string name="nimivue_search_titles">Search this source</string>
+    <string name="nimivue_popular">Popular</string>
+    <string name="nimivue_latest">Latest</string>
+    <string name="nimivue_load_more">Load more</string>
+    <string name="nimivue_retry">Retry</string>
+    <string name="nimivue_browse_error">This source could not complete the request. Check your connection, extension settings, or installed APK approval, then retry. Some source capabilities are not supported yet.</string>
+    <string name="nimivue_no_sources">No approved sources. Open Stores to install and explicitly trust an extension, then refresh. Torrent sources and adult extensions are not loaded in this preview.</string>
+    <string name="nimivue_no_titles">No titles returned by this source.</string>
+    <string name="nimivue_no_episodes">No episodes or seasons returned by this source.</string>
+    <string name="nimivue_episode_count">Episodes: %1$d</string>
+    <string name="nimivue_playback_pending">Episode browsing preview. Nimivue playback will be connected in the next milestone.</string>
+</resources>

@@ -4,6 +4,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 expected = {
+    "com.dhiyugata.nimifusion.runtime.NimivueBrowserTest": 12,
     "com.dhiyugata.nimifusion.stores.StoreIndexTest": 12,
     "com.dhiyugata.nimifusion.stores.StoreCatalogTest": 7,
     "com.dhiyugata.nimifusion.stores.StorePolicyTest": 9,

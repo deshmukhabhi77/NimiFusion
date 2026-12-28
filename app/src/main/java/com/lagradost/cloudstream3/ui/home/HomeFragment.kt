@@ -711,7 +711,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
             homePreviewSearchButton.setOnClickListener { _ ->
                 // Open blank screen.
-                homeViewModel.queryTextSubmit("")
+                activity.navigate(R.id.navigation_search)
             }
 
             homePreviewSettingsButton.setOnClickListener { view ->
@@ -826,7 +826,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
                 homeApiFab.text = displayApiName
                 homeChangeApi.text = displayApiName
                 homePreviewReloadProvider.isGone = (apiName == noneApi.name)
-                homePreviewSearchButton.isGone = (apiName == noneApi.name)
+                homePreviewSearchButton.isGone = false
             }
         }
 
@@ -993,7 +993,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         for (focusView in arrayOf(
             R.id.navigation_downloads,
             R.id.navigation_home,
-            R.id.navigation_search,
+            R.id.navigation_nimivue,
             R.id.navigation_library,
             R.id.navigation_settings,
         )) {

@@ -710,4 +710,8 @@
         app:destination="@id/navigation_settings_extension_systems" />
     <action android:id="@+id/action_navigation_global_to_navigation_settings_nimivue_stores"
         app:destination="@id/navigation_settings_nimivue_stores" />
+    <fragment
+        android:id="@+id/navigation_nimivue"
+        android:name="com.lagradost.cloudstream3.ui.nimivue.NimivueBrowseFragment"
+        android:label="@string/nimivue_tab" />
 </navigation>

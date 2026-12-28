@@ -55,8 +55,10 @@ object ExtensionMetadata {
     }
 }
 
+@Serializable
 data class SourceKey(val backend: String = "nimivue", val packageName: String, val sourceId: Long)
-data class SourceDescriptor(val key: SourceKey, val name: String, val lang: String, val apiLevel: Int)
+@Serializable
+data class SourceDescriptor(val key: SourceKey, val name: String, val lang: String, val apiLevel: Int, val supportsLatest: Boolean = false)
 
 /** Pure class-resolution boundary, also exercised by local fixtures without executing APKs. */
 internal object SourceInstantiator {

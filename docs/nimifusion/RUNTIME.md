@@ -1,6 +1,6 @@
 # Nimivue compatibility spike
 
-This increment adds an Android source API and a dormant installed-extension runtime. This original increment does not enable a second browsing tab or playback adapter. The subsequent [store milestone](STORES.md) implements the store manager, reviewed downloader and Android installer handoff without activating source execution. `NIMIVUE_EXTENSIONS_ENABLED` remains false in every app variant. The host boundary returns before setting up services while that flag is false.
+This increment adds an Android source API and an installed-extension runtime. The [store milestone](STORES.md) implements reviewed installation and trust; the subsequent [browsing preview](BROWSING.md) adds approved-source screens under an explicit debug build opt-in. Normal debug and all release variants keep `NIMIVUE_EXTENSIONS_ENABLED=false`; the host returns before initializing extension services while disabled. Playback remains separate work.
 
 ## Reviewed source
 
