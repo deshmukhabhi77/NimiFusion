@@ -34,7 +34,7 @@ class PlaybackResolverTest {
     }
     @Test fun api14UsesLegacyVideosAndLazyUrlResolution() = runBlocking {
         val api = object : Fixture() {
-            override fun fetchVideoList(episode: SEpisode) = Observable.just(listOf(Video("/page", "Legacy", null)))
+            override fun fetchVideoList(episode: SEpisode) = Observable.just(listOf(Video(url = "/page", quality = "Legacy", videoUrl = null, subtitleTracks = emptyList())))
             override suspend fun getVideoUrl(video: Video) = "https://cdn.invalid/legacy.mp4"
         }
         val (r, c) = choice(api, 14)
