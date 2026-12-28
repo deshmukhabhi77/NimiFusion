@@ -116,6 +116,7 @@ import com.lagradost.cloudstream4.AppSettings
 import com.lagradost.cloudstream4.SoftwareDecoding
 import kotlinx.coroutines.delay
 import okhttp3.Interceptor
+import com.lagradost.cloudstream3.ui.nimivue.NimivuePlayerLink
 import org.chromium.net.CronetEngine
 import java.io.File
 import java.security.SecureRandom
@@ -1858,6 +1859,7 @@ class CS3IPlayer : IPlayer {
         offlineSourceFactory: DataSource.Factory?,
         subHelper: PlayerSubtitleHelper,
         interceptor: Interceptor?,
+        nimivueFactory: HttpDataSource.Factory? = null,
     ): Pair<List<SingleSampleMediaSource>, List<SubtitleData>> {
         val activeSubtitles = ArrayList<SubtitleData>()
         val subSources = subHelper.getAllSubtitles().mapNotNull { sub ->
@@ -1879,7 +1881,7 @@ class CS3IPlayer : IPlayer {
                 }
 
                 SubtitleOrigin.URL -> {
-                    val dataSourceFactory = createOnlineSource(sub.headers, interceptor)
+                    val dataSourceFactory = nimivueFactory ?: createOnlineSource(sub.headers, interceptor)
                     activeSubtitles.add(sub)
                     SingleSampleMediaSource.Factory(dataSourceFactory)
                         .createMediaSource(subConfig, TIME_UNSET)
@@ -1897,11 +1899,12 @@ class CS3IPlayer : IPlayer {
     private fun getAudioSources(
         audioTracks: List<AudioFile>,
         interceptor: Interceptor?,
+        nimivueFactory: HttpDataSource.Factory? = null,
     ): List<MediaSource> {
         return audioTracks.mapNotNull { audio ->
             try {
                 val mediaItem = getMediaItem(MimeTypes.AUDIO_UNKNOWN, audio.url)
-                val dataSourceFactory = createOnlineSource(audio.headers, interceptor)
+                val dataSourceFactory = nimivueFactory ?: createOnlineSource(audio.headers, interceptor)
                 DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(mediaItem)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to create audio source for ${audio.url}: ${e.message}")
@@ -2080,10 +2083,11 @@ class CS3IPlayer : IPlayer {
                 playbackPosition = TIME_UNSET
             }
 
-            val provider = getApiFromNameNull(link.source)
+            val nimivueFactory = (link as? NimivuePlayerLink)?.transport?.factory()
+            val provider = if (nimivueFactory == null) getApiFromNameNull(link.source) else null
             val interceptor: Interceptor? = provider?.getVideoInterceptor(link)
 
-            val onlineSourceFactory =
+            val onlineSourceFactory = nimivueFactory ?:
                 createVideoSource(
                     link = link,
                     engine = tryCreateEngine(context, simpleCacheSize),
@@ -2096,12 +2100,14 @@ class CS3IPlayer : IPlayer {
                 offlineSourceFactory = offlineSourceFactory,
                 subHelper = subtitleHelper,
                 interceptor = interceptor, // Backwards compatibility, needs a new api to work properly
+                nimivueFactory = nimivueFactory,
             )
 
             // Create audio sources from ExtractorLink's audioTracks
             val audioSources = getAudioSources(
                 audioTracks = link.audioTracks,
                 interceptor = interceptor, // Backwards compatibility, needs a new api to work properly
+                nimivueFactory = nimivueFactory,
             )
 
             subtitleHelper.setActiveSubtitles(activeSubtitles.toSet())

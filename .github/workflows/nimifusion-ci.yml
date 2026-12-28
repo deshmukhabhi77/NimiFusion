@@ -42,7 +42,8 @@ jobs:
           python3 .github/scripts/verify-orb-navigation.py
           python3 .github/scripts/verify-orb-cinema.py
           python3 .github/scripts/verify-extension-systems.py
-      - name: Run 123 required regressions
+          python3 .github/scripts/verify-nimivue-playback.py
+      - name: Run 145 required regressions
         run: |
           bash .github/scripts/nimiflow-regression.sh
           python3 .github/scripts/verify-regression-results.py
@@ -64,6 +65,7 @@ jobs:
             nimivue-source-api/build/test-results/
             nimivue-runtime/build/test-results/
             nimivue-stores/build/test-results/
+            nimivue-playback/build/test-results/
             build/foundation-*.json
           retention-days: 7
           if-no-files-found: error
@@ -91,6 +93,7 @@ jobs:
             nimivue-source-api/build/test-results/
             nimivue-runtime/build/test-results/
             nimivue-stores/build/test-results/
+            nimivue-playback/build/test-results/
             build/nimiflow-test-task-list.txt
           retention-days: 7
           if-no-files-found: ignore
@@ -117,7 +120,8 @@ jobs:
       - name: Build isolated synthetic fixtures
         run: |
           chmod +x gradlew
-          bash .github/scripts/nimiflow-gradle.sh -PnimivueFixtures=true :nimivue-fixtures:assembleDebug :nimivue-runtime:assembleDebugAndroidTest --console=plain
+          bash .github/scripts/generate-playback-media.sh
+          bash .github/scripts/nimiflow-gradle.sh -PnimivueFixtures=true :nimivue-fixtures:assembleDebug :nimivue-runtime:assembleDebugAndroidTest :nimivue-playback:assembleDebugAndroidTest --console=plain
       - name: Run installed APK browsing checks on AOSP
         run: bash .github/scripts/test-installed-browsing.sh
       - name: Upload Android test evidence
@@ -128,6 +132,8 @@ jobs:
           path: |
             nimivue-runtime/build/outputs/androidTest-results/
             nimivue-runtime/build/reports/androidTests/
+            nimivue-playback/build/outputs/androidTest-results/
+            nimivue-playback/build/reports/androidTests/
             build/browsing-emulator.log
             build/browsing-logcat.txt
           retention-days: 7

@@ -33,6 +33,7 @@ for level in 14 16 17; do
   timeout 90 adb install -r -t "nimivue-fixtures/build/outputs/apk/api${level}/debug/nimivue-fixtures-api${level}-debug.apk"
 done
 timeout 900 bash .github/scripts/nimiflow-gradle.sh :nimivue-runtime:connectedDebugAndroidTest --console=plain
+timeout 900 bash .github/scripts/nimiflow-gradle.sh :nimivue-playback:connectedDebugAndroidTest --console=plain
 python3 - <<'PY'
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -45,4 +46,13 @@ for path in Path('nimivue-runtime/build/outputs/androidTest-results').rglob('TES
             passed.add(case.get('name'))
 assert expected <= passed, f'Installed APK tests missing: {expected - passed}'
 print('Installed API 14, 16, 17 fixture browsing and trust checks passed.')
+expected_playback = {'api14Mp4WithSubtitlesAudioCookiesAndSeek', 'api16HlsWithHeadersCookiesAndSeek', 'api17DashWithHeadersCookiesAndSeek', 'redirectedRequestsDoNotLeakExplicitCredentials'}
+passed = set()
+for path in Path('nimivue-playback/build/outputs/androidTest-results').rglob('TEST-*.xml'):
+    for case in ET.parse(path).getroot().iter('testcase'):
+        if case.get('classname') == 'com.dhiyugata.nimifusion.playback.MediaPlaybackTest':
+            assert all(case.find(kind) is None for kind in ('failure', 'error', 'skipped')), ET.tostring(case)
+            passed.add(case.get('name'))
+assert expected_playback <= passed, f'Media playback tests missing: {expected_playback - passed}'
+print('MP4/HLS/DASH decoding, seek, sidecars, cookies, headers and redirect checks passed.')
 PY

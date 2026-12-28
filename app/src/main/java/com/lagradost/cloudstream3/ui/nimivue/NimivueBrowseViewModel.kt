@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.dhiyugata.nimifusion.runtime.*
+import com.dhiyugata.nimifusion.playback.*
 import com.dhiyugata.nimifusion.stores.NimivueStores
 import com.lagradost.cloudstream3.BuildConfig
 import kotlinx.coroutines.*
@@ -27,11 +28,16 @@ data class BrowseUiState(
     val busy: Boolean = false,
     val error: Boolean = false,
     val unavailablePackages: Int = 0,
+    val hosters: List<HosterChoice> = emptyList(),
+    val videos: List<VideoChoice> = emptyList(),
+    val prepared: PlaybackPlan? = null,
+    val playbackProblem: PlaybackProblem? = null,
 )
 
 class NimivueBrowseViewModel(app: Application, private val saved: SavedStateHandle) : AndroidViewModel(app) {
     private val runtime = NimivueRuntime.create(app, BuildConfig.NIMIVUE_EXTENSIONS_ENABLED)
     private val browser = runtime?.let(::NimivueBrowser)
+    private val playback = runtime?.let(::NimivuePlayback)
     private val stores = NimivueStores.get(app)
     private val mutable = MutableStateFlow(BrowseUiState(query = saved["query"] ?: ""))
     val state = mutable.asStateFlow()
@@ -46,14 +52,14 @@ class NimivueBrowseViewModel(app: Application, private val saved: SavedStateHand
         job?.cancel()
         val request = ++generation
         retry = retryAction
-        mutable.update { it.copy(busy = true, error = false) }
+        mutable.update { it.copy(busy = true, error = false, playbackProblem = null) }
         job = viewModelScope.launch {
             try { block(); ensureActive() }
             catch (cancel: CancellationException) {
                 if (cancel is TimeoutCancellationException && generation == request) mutable.update { it.copy(error = true) }
                 else throw cancel
             }
-            catch (_: Exception) { if (generation == request) mutable.update { it.copy(error = true) } }
+            catch (failure: Exception) { if (generation == request) mutable.update { it.copy(error = true, playbackProblem = (failure as? PlaybackFailure)?.problem) } }
             catch (_: LinkageError) { if (generation == request) mutable.update { it.copy(error = true) } }
             finally { if (generation == request) mutable.update { it.copy(busy = false) } }
         }
@@ -131,8 +137,45 @@ class NimivueBrowseViewModel(app: Application, private val saved: SavedStateHand
     }
 
     fun retry() { retry?.invoke() }
+    fun episode(entry: EpisodeEntry) {
+        val source = mutable.value.source ?: return
+        if (entry !in mutable.value.details?.episodes.orEmpty()) return
+        mutable.update { it.copy(hosters = emptyList(), videos = emptyList(), prepared = null) }
+        task({ episode(entry) }) {
+            val hosts = checkNotNull(playback).hosters(source, entry)
+            currentCoroutineContext().ensureActive()
+            mutable.update { it.copy(hosters = hosts) }
+        }
+    }
+    fun hoster(host: HosterChoice) {
+        if (host !in mutable.value.hosters) return
+        task({ hoster(host) }) {
+            val videos = checkNotNull(playback).videos(host)
+            currentCoroutineContext().ensureActive()
+            mutable.update { it.copy(videos = videos) }
+        }
+    }
+    fun video(video: VideoChoice) {
+        if (video !in mutable.value.videos) return
+        task({ video(video) }) {
+            val plan = checkNotNull(playback).resolve(video)
+            currentCoroutineContext().ensureActive()
+            mutable.update { it.copy(prepared = plan) }
+        }
+    }
+    fun cancelPlayback() {
+        job?.cancel(); generation++
+        mutable.update { it.copy(hosters = emptyList(), videos = emptyList(), prepared = null, busy = false, error = false, playbackProblem = null) }
+    }
+    fun player(plan: PlaybackPlan, audioIndex: Int): NimivuePlayerGenerator {
+        require(plan === mutable.value.prepared)
+        val title = mutable.value.details?.anime?.title ?: mutable.value.opening?.title.orEmpty()
+        val generator = NimivuePlayerGenerator(checkNotNull(playback), plan, title, audioIndex)
+        return generator
+    }
     fun back(): Boolean {
         val snapshot = mutable.value
+        if (snapshot.hosters.isNotEmpty() || snapshot.videos.isNotEmpty() || snapshot.prepared != null) { cancelPlayback(); return true }
         if (snapshot.source == null) return false
         job?.cancel(); generation++
         if (snapshot.opening != null) {

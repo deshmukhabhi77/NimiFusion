@@ -122,6 +122,9 @@ class NimivueRuntime private constructor(private val app: Application) : Browser
 
     override suspend fun <T> use(key: SourceKey, operation: suspend (AnimeSource) -> T): T = withSource(key, operation)
 
+    /** Snapshot identity only after the loaded source and its approval have been validated. */
+    suspend fun approvedArtifact(key: SourceKey): ExtensionArtifact = withSource(key) { inspect(key.packageName).artifact }
+
     companion object {
         @Volatile private var instance: NimivueRuntime? = null
 

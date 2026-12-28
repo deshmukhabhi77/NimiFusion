@@ -1,0 +1,12 @@
+<resources>
+    <string name="nimivue_play">Play</string>
+    <string name="nimivue_choose_hoster">Choose server</string>
+    <string name="nimivue_choose_stream">Choose stream quality</string>
+    <string name="nimivue_audio_choice">Audio</string>
+    <string name="nimivue_embedded_audio">Embedded / default audio</string>
+    <string name="nimivue_playback_preview">Tap an episode to choose a server and stream. Playback is experimental. History, downloads, and cross-session resume are not connected yet.</string>
+    <string name="nimivue_playback_unsupported">This stream requires MPV, FFmpeg options, or a source-managed local server that this player does not support yet. Try another stream.</string>
+    <string name="nimivue_playback_changed">The installed extension changed. Refresh sources and review its installed APK again.</string>
+    <string name="nimivue_playback_empty">This source returned no playable streams. Try another server or update the extension.</string>
+    <string name="nimivue_playback_invalid">The source returned a missing or unsupported media URL. Try another stream.</string>
+</resources>

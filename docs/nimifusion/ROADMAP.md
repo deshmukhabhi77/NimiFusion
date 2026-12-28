@@ -2,7 +2,7 @@
 
 The app remains a Kotlin Android project. Nimiflow is the host; both extension systems retain separate store management and browsing.
 
-Current checkpoint: the host/foundation, runtime and store milestones are implemented. The [browsing preview](BROWSING.md) adds separate tabs, approved-source discovery, source-scoped search/pagination and title/season/episode screens. Its 12 tests join the previous 111 regressions, with a separate installed synthetic-APK test job. Execution requires an explicit debug build opt-in; every release keeps it disabled. Playback conversion, shared Nimivue data and physical-device validation remain open.
+Current checkpoint: the host/foundation, runtime, store and browsing milestones are implemented. The [playback preview](PLAYBACK.md) adds server/quality/audio selection and adapts supported resolved streams to the existing Media3 player. The regression gate now has 145 unit checks, plus installed-APK browsing and media playback tests on AOSP. Execution still requires an explicit debug build opt-in; every release keeps it disabled. Shared Nimivue history/library/downloads, additional source capabilities and physical-device validation remain open.
 
 1. **Baseline checkpoint:** verify published source/APK, execute the 40 targeted regressions, and build the unchanged unsigned release. Record physical-device measurements separately.
 2. **New app foundation:** dedicated NimiFusion app ID/label, update endpoint, signing configuration, CI, and a disabled-by-default additional-backend flag. Verify side-by-side installation and host playback.
