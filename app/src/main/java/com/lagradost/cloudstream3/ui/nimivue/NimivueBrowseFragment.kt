@@ -20,6 +20,8 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.fragment.findNavController
 import com.dhiyugata.nimifusion.runtime.BrowseMode
+import com.dhiyugata.nimifusion.playback.PlaybackProblem
+import com.lagradost.cloudstream3.ui.player.GeneratorPlayer
 import com.lagradost.cloudstream3.BuildConfig
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.utils.BaseComposeFragment
@@ -34,6 +36,48 @@ class NimivueBrowseFragment : BaseComposeFragment() {
         val detailScroll = rememberSaveable(state.opening?.url, saver = LazyListState.Saver) { LazyListState() }
         val focus = LocalFocusManager.current
         BackHandler(state.source != null) { model.back() }
+        val errorText = stringResource(when (state.playbackProblem) {
+            PlaybackProblem.UNSUPPORTED_REQUIREMENTS -> R.string.nimivue_playback_unsupported
+            PlaybackProblem.ARTIFACT_CHANGED -> R.string.nimivue_playback_changed
+            PlaybackProblem.NO_STREAMS -> R.string.nimivue_playback_empty
+            PlaybackProblem.INVALID_STREAM -> R.string.nimivue_playback_invalid
+            else -> R.string.nimivue_browse_error
+        })
+        if (state.prepared != null) {
+            val plan = state.prepared!!
+            var audio by remember(plan.token) { mutableIntStateOf(if (plan.audio.isNotEmpty()) 0 else -1) }
+            AlertDialog(onDismissRequest = model::cancelPlayback,
+                title = { Text(plan.name.ifBlank { plan.session.episode.episode.name }) },
+                text = { LazyColumn(Modifier.heightIn(max = 380.dp)) {
+                    item { Text(stringResource(R.string.nimivue_audio_choice)) }
+                    item { TextButton(onClick = { audio = -1 }) { Text((if (audio == -1) "✓ " else "") + stringResource(R.string.nimivue_embedded_audio)) } }
+                    items(plan.audio.indices.toList()) { index ->
+                        TextButton(onClick = { audio = index }) { Text((if (audio == index) "✓ " else "") + plan.audio[index].language) }
+                    }
+                } },
+                confirmButton = { TextButton(onClick = {
+                    val generator = model.player(plan, audio)
+                    val args = GeneratorPlayer.newInstance(generator, 0)
+                    try { findNavController().navigate(R.id.global_to_navigation_player, args); model.cancelPlayback() }
+                    catch (_: RuntimeException) { GeneratorPlayer.discardNimivue(args) }
+                }) { Text(stringResource(R.string.nimivue_play)) } },
+                dismissButton = { TextButton(onClick = model::cancelPlayback) { Text(stringResource(R.string.nimivue_cancel)) } })
+        } else if (state.hosters.isNotEmpty()) {
+            AlertDialog(onDismissRequest = model::cancelPlayback,
+                title = { Text(stringResource(if (state.videos.isEmpty()) R.string.nimivue_choose_hoster else R.string.nimivue_choose_stream)) },
+                text = { Column {
+                    if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    if (state.error) { Text(errorText); TextButton(onClick = model::retry, enabled = !state.busy) { Text(stringResource(R.string.nimivue_retry)) } }
+                    LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        if (state.videos.isEmpty()) items(state.hosters) { host ->
+                            TextButton(onClick = { model.hoster(host) }, enabled = !state.busy) { Text(host.name) }
+                        } else items(state.videos) { video ->
+                            TextButton(onClick = { model.video(video) }, enabled = !state.busy) { Text(video.name) }
+                        }
+                    }
+                } },
+                confirmButton = { TextButton(onClick = model::cancelPlayback) { Text(stringResource(R.string.nimivue_cancel)) } })
+        }
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 if (state.source != null) TextButton(onClick = { model.back() }) { Text(stringResource(R.string.nimivue_back)) }
@@ -67,7 +111,7 @@ class NimivueBrowseFragment : BaseComposeFragment() {
             }
             if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (state.error) {
-                Text(stringResource(R.string.nimivue_browse_error))
+                Text(errorText)
                 TextButton(onClick = model::retry, enabled = !state.busy) { Text(stringResource(R.string.nimivue_retry)) }
             }
             val scroll = when { state.opening != null -> detailScroll; state.source != null -> titleScroll; else -> sourceScroll }
@@ -86,9 +130,9 @@ class NimivueBrowseFragment : BaseComposeFragment() {
                                 }
                             }
                             item { Text(stringResource(R.string.nimivue_episode_count, details.episodes.size), style = MaterialTheme.typography.titleMedium) }
-                            if (details.episodes.isNotEmpty()) item { Text(stringResource(R.string.nimivue_playback_pending)) }
+                            if (details.episodes.isNotEmpty()) item { Text(stringResource(R.string.nimivue_playback_preview)) }
                             items(details.episodes, key = { "episode:${it.episode.url}" }) { entry ->
-                                OutlinedCard { Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                                OutlinedCard(onClick = { model.episode(entry) }, enabled = !state.busy) { Column(Modifier.fillMaxWidth().padding(16.dp)) {
                                     Text(entry.episode.name, style = MaterialTheme.typography.titleMedium)
                                     entry.episode.scanlator?.let { Text(it) }
                                     entry.episode.summary?.let { Text(it) }

@@ -166,6 +166,14 @@ class GeneratorPlayer : FullScreenPlayer() {
         }
 
         val subsProviders = subtitleProviders
+        fun discardNimivue(args: Bundle) {
+            args.getString("uuid")?.let { uuid ->
+                (generators[uuid] as? com.lagradost.cloudstream3.ui.nimivue.NimivuePlayerGenerator)?.let {
+                    generators.remove(uuid)
+                    it.close()
+                }
+            }
+        }
         val subsProvidersIsActive
             get() = subsProviders.isNotEmpty()
     }
@@ -1717,6 +1725,12 @@ class GeneratorPlayer : FullScreenPlayer() {
         ResultFragment.updateUI()
         currentVerifyLink?.cancel()
         super.onDestroy()
+        if (::viewModel.isInitialized && activity?.isChangingConfigurations != true) {
+            (viewModel.generator as? com.lagradost.cloudstream3.ui.nimivue.NimivuePlayerGenerator)?.let {
+                it.close()
+                arguments?.getString("uuid")?.let(generators::remove)
+            }
+        }
     }
 
     var maxEpisodeSet: Int? = null

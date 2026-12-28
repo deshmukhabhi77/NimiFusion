@@ -304,6 +304,7 @@ dependencies {
     implementation(project(":library"))
     implementation(project(":shared"))
     implementation(project(":nimivue-runtime"))
+    implementation(project(":nimivue-playback"))
     implementation(project(":nimivue-stores"))
 }
 

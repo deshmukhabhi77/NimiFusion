@@ -14,7 +14,7 @@ Successful CI runs also provide a `NimiFusion-browsing-preview-<commit>` artifac
 
 Install a source through Settings → Extensions → Nimivue stores and explicitly review/trust the installed APK. Open Nimivue and refresh its approved sources. The preview loads only packages whose exact installed APK is still approved and whose publisher matches a current store enrollment. It does not auto-approve already installed extensions. Unsupported/torrent and adult extensions are excluded. Removing a store or revoking trust prevents subsequent source operations; package/version/bytes changes require fresh approval. Discovery checks installed metadata without downloading indexes or executing source code.
 
-Source selection exposes Popular, Latest when supported, source-scoped search, explicit pagination, title details, seasons, and episodes. Episodes are displayed without a playback action; the Media3 adapter is the next milestone. This preview does not add Nimivue items to the host library or downloads.
+Source selection exposes Popular, Latest when supported, source-scoped search, explicit pagination, title details, seasons, and episodes. The subsequent [playback adapter](PLAYBACK.md) lets episodes open server/quality/audio selection and the host player in the experimental debug build. This preview does not add Nimivue items to the host library or downloads.
 
 ## Compatibility and state
 

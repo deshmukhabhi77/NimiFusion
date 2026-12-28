@@ -2,7 +2,7 @@
 
 Native Android development in Kotlin, based on Nimiflow, with planned support for two extension systems inside one app.
 
-**Development status:** alpha `0.1.0-alpha01` has its own app identity and build pipeline. It retains the Nimiflow player and extension runtime. Separate Nimiflow/Nimivue tabs are present; [Nimivue source browsing](docs/nimifusion/BROWSING.md) is available through an explicit experimental debug build. Normal builds keep that execution backend disabled, and Nimivue playback is the next milestone. [Store management and reviewed Android installation](docs/nimifusion/STORES.md) are under Settings → Extensions. App updates remain disabled pending a reviewed signed release.
+**Development status:** alpha `0.1.0-alpha01` has its own app identity and build pipeline. It retains the Nimiflow player and extension runtime. Separate tabs provide [Nimivue browsing](docs/nimifusion/BROWSING.md) and [episode playback](docs/nimifusion/PLAYBACK.md) through an explicit experimental debug build. Normal builds keep that execution backend disabled. [Store management and reviewed installation](docs/nimifusion/STORES.md) are under Settings → Extensions. Shared Nimivue history/downloads and physical-device validation remain open; app updates remain disabled pending a reviewed signed release.
 
 ## Planned experience
 

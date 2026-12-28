@@ -63,5 +63,6 @@ rootProject.name = "NimiFusion"
 include(":app", ":shared", ":library", ":docs", ":desktopApp")
 include(":nimivue-source-api", ":nimivue-runtime")
 include(":nimivue-stores")
+include(":nimivue-playback")
 // Synthetic APK fixtures are never part of normal app builds or release dependencies.
 if (providers.gradleProperty("nimivueFixtures").orNull == "true") include(":nimivue-fixtures")

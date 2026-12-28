@@ -4,7 +4,7 @@
     <string name="nimivue_nimiflow_repos_summary">Manage Cloudstream plugins and repositories</string>
     <string name="nimivue_stores_title">Nimivue stores</string>
     <string name="nimivue_stores_summary">Manage APK extension stores, installation, and trust</string>
-    <string name="nimivue_development_notice">Install and review Nimivue extensions here. Source browsing is experimental in debug previews; playback integration is still in development.</string>
+    <string name="nimivue_development_notice">Install and review Nimivue extensions here. Source browsing and supported-stream playback are experimental in debug previews.</string>
     <string name="nimivue_index_url">HTTPS store index URL</string>
     <string name="nimivue_publisher_optional">Publisher fingerprint (optional)</string>
     <string name="nimivue_publisher_hint">Compare the publisher fingerprint with the store’s official page before adding it. A fingerprint is required for stores that do not advertise one.</string>
