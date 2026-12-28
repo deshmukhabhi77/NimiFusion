@@ -23,7 +23,7 @@ sealed interface ExtensionLoadResult {
 }
 
 /** Dormant compatibility runtime. Store/download/install and player routing are separate milestones. */
-class NimivueRuntime private constructor(private val app: Application) {
+class NimivueRuntime private constructor(private val app: Application) : BrowserSourceAccess {
     private val reader = InstalledExtensionReader(app)
     private val approvals = ArtifactApprovalStore(app)
     private val mutex = Mutex()
@@ -82,7 +82,7 @@ class NimivueRuntime private constructor(private val app: Application) {
                     return@withLock ExtensionLoadResult.Rejected(ExtensionLoadResult.Reason.INVALID_PACKAGE)
                 }
                 sources.map { source ->
-                    SourceDescriptor(SourceKey(packageName = packageName, sourceId = source.id), source.name, source.lang, candidate.apiLevel)
+                    SourceDescriptor(SourceKey(packageName = packageName, sourceId = source.id), source.name, source.lang, candidate.apiLevel, source.supportsLatest)
                 }
             } catch (cancel: CancellationException) { throw cancel } catch (_: Exception) {
                 return@withLock ExtensionLoadResult.Rejected(ExtensionLoadResult.Reason.INCOMPATIBLE_SOURCE)
@@ -95,7 +95,7 @@ class NimivueRuntime private constructor(private val app: Application) {
     /** Revalidate installed identity and approval before handing a source to a future browsing adapter. */
     suspend fun <T> withSource(key: SourceKey, operation: suspend (AnimeSource) -> T): T = withContext(Dispatchers.IO) {
         require(key.backend == "nimivue")
-        val source = mutex.withLock {
+        val (candidate, source) = mutex.withLock {
             val (candidate, sources) = checkNotNull(loaded[key.packageName]) { "Extension is not loaded" }
             val installed = try { reader.read(key.packageName).candidate } catch (cancel: CancellationException) {
                 throw cancel
@@ -107,10 +107,20 @@ class NimivueRuntime private constructor(private val app: Application) {
                 loaded.remove(key.packageName)
                 error("Extension changed; review and reload are required")
             }
-            sources.single { it.id == key.sourceId }
+            candidate to sources.single { it.id == key.sourceId }
         }
-        operation(source)
+        val result = operation(source)
+        mutex.withLock {
+            val installed = reader.read(key.packageName).candidate
+            if (installed != candidate || !approvals.isApproved(candidate.artifact)) {
+                loaded.remove(key.packageName)
+                error("Extension changed during request; review and reload are required")
+            }
+        }
+        result
     }
+
+    override suspend fun <T> use(key: SourceKey, operation: suspend (AnimeSource) -> T): T = withSource(key, operation)
 
     companion object {
         @Volatile private var instance: NimivueRuntime? = null

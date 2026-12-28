@@ -68,6 +68,21 @@ class NimivueStores private constructor(private val context: Context) {
         }
     }
     suspend fun revoke(packageName: String) = reviews.revoke(packageName)
+
+    /** Metadata only: discovering approved packages never initializes extension code or contacts stores. */
+    suspend fun approvedPackages(): List<String> = withContext(Dispatchers.IO) {
+        mutations.withLock {
+            registry.stores().flatMap { store ->
+                bindings.getStringSet(store.enrollmentId, emptySet()).orEmpty().mapNotNull { packageName ->
+                    try {
+                        val review = reviews.inspect(packageName)
+                        packageName.takeIf { store.publisherSha256 in review.signingHistory && reviews.isApproved(review.candidate.artifact) }
+                    } catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel }
+                    catch (_: Exception) { null }
+                }
+            }.distinct().sorted()
+        }
+    }
     fun discard(prepared: PreparedExtension) = stager.discard(prepared)
 
     /** Returns a foreground, user-confirmed platform installer intent. Success is verified separately from installed bytes. */

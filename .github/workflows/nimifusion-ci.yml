@@ -42,7 +42,7 @@ jobs:
           python3 .github/scripts/verify-orb-navigation.py
           python3 .github/scripts/verify-orb-cinema.py
           python3 .github/scripts/verify-extension-systems.py
-      - name: Run 111 required regressions
+      - name: Run 123 required regressions
         run: |
           bash .github/scripts/nimiflow-regression.sh
           python3 .github/scripts/verify-regression-results.py
@@ -80,3 +80,41 @@ jobs:
             build/nimiflow-test-task-list.txt
           retention-days: 7
           if-no-files-found: ignore
+
+  installed-browsing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: ''
+      - name: Install pinned SDK and AOSP image
+        run: sdkmanager --install 'platforms;android-37.0' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64'
+      - name: Build isolated synthetic fixtures
+        run: |
+          chmod +x gradlew
+          bash .github/scripts/nimiflow-gradle.sh -PnimivueFixtures=true :nimivue-fixtures:assembleDebug :nimivue-runtime:assembleDebugAndroidTest --console=plain
+      - name: Run installed APK browsing checks on AOSP
+        run: bash .github/scripts/test-installed-browsing.sh
+      - name: Upload Android test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NimiFusion-installed-browsing-${{ github.sha }}
+          path: |
+            nimivue-runtime/build/outputs/androidTest-results/
+            nimivue-runtime/build/reports/androidTests/
+            build/browsing-emulator.log
+            build/browsing-logcat.txt
+          retention-days: 7
+          if-no-files-found: error

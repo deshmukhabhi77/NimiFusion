@@ -1,6 +1,6 @@
 # Nimivue stores and installation
 
-Settings → Extensions now opens a two-system chooser. Nimiflow repositories retain their existing manager and deep-link destination. Nimivue stores open the new store/catalog/review screen. This increment does not add source browsing or route Nimivue media to the player. The execution feature flag and app-update flag remain false.
+Settings → Extensions opens a two-system chooser. Nimiflow repositories retain their existing manager and deep-link destination. Nimivue stores open the store/catalog/review screen. The subsequent [browsing preview](BROWSING.md) loads approved installed sources only in explicitly enabled debug builds; playback and app updates remain disabled.
 
 ## User workflow
 

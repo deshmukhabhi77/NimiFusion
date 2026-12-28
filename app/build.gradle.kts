@@ -161,6 +161,8 @@ android {
             )
         }
         debug {
+            // Explicit development opt-in; release variants always retain the false default.
+            buildConfigField("boolean", "NIMIVUE_EXTENSIONS_ENABLED", providers.gradleProperty("nimivuePreview").map { (it == "true").toString() }.getOrElse("false"))
             isDebuggable = true
             applicationIdSuffix = ".debug"
             proguardFiles(

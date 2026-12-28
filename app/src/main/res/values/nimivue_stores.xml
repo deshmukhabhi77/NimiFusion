@@ -4,7 +4,7 @@
     <string name="nimivue_nimiflow_repos_summary">Manage Cloudstream plugins and repositories</string>
     <string name="nimivue_stores_title">Nimivue stores</string>
     <string name="nimivue_stores_summary">Manage APK extension stores, installation, and trust</string>
-    <string name="nimivue_development_notice">Nimivue browsing and playback are still in development. You can manage stores and review extensions here.</string>
+    <string name="nimivue_development_notice">Install and review Nimivue extensions here. Source browsing is experimental in debug previews; playback integration is still in development.</string>
     <string name="nimivue_index_url">HTTPS store index URL</string>
     <string name="nimivue_publisher_optional">Publisher fingerprint (optional)</string>
     <string name="nimivue_publisher_hint">Compare the publisher fingerprint with the store’s official page before adding it. A fingerprint is required for stores that do not advertise one.</string>
@@ -27,7 +27,7 @@
     <string name="nimivue_review_trust">Review installed extension</string>
     <string name="nimivue_trust">Trust this installed APK</string>
     <string name="nimivue_revoke">Revoke trust</string>
-    <string name="nimivue_trust_saved">Trust saved for this exact installed APK. Browsing is not enabled yet.</string>
+    <string name="nimivue_trust_saved">Trust saved for this exact installed APK. Refresh the Nimivue tab in a browsing preview to load its sources.</string>
     <string name="nimivue_trust_revoked">Extension trust revoked</string>
     <string name="nimivue_install_notice">Android will ask you to confirm installation. Installation alone does not allow the extension to run inside NimiFusion.</string>
     <string name="nimivue_trust_notice">Trust applies to this exact installed APK. Extensions run with NimiFusion’s permissions when the backend is enabled.</string>
