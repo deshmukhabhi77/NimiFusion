@@ -4,7 +4,11 @@ set -euo pipefail
 mkdir -p build
 test -e /dev/kvm
 sudo chmod 666 /dev/kvm
-printf 'no\n' | avdmanager create avd --force --name nimifusion-browse --package 'system-images;android-35;default;x86_64'
+# avdmanager and emulator must use the same directory across SDK tool versions.
+export ANDROID_AVD_HOME="${RUNNER_TEMP:-/tmp}/nimifusion-avd"
+mkdir -p "$ANDROID_AVD_HOME"
+printf 'no\n' | avdmanager create avd --force --name nimifusion-browse --path "$ANDROID_AVD_HOME/nimifusion-browse.avd" --package 'system-images;android-35;default;x86_64'
+test -s "$ANDROID_AVD_HOME/nimifusion-browse.ini"
 "$ANDROID_HOME/emulator/emulator" -avd nimifusion-browse -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > build/browsing-emulator.log 2>&1 &
 emulator_pid=$!
 cleanup() {
@@ -13,6 +17,8 @@ cleanup() {
   kill "$emulator_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
+sleep 2
+if ! kill -0 "$emulator_pid" 2>/dev/null; then tail -80 build/browsing-emulator.log; exit 1; fi
 timeout 300 adb wait-for-device
 booted=false
 for attempt in $(seq 1 120); do
